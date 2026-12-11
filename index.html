@@ -109,19 +109,13 @@ tr.row-edit:hover{background:#181818}
       </div>
     </div>
     <h2 class="font-display text-3xl mb-2">SIGN IN TO<br><span class="gradient-text">CONTINUE</span></h2>
-    <p class="text-gray-400 text-sm mb-6">Your progress syncs to Google Sheets and persists on this device. Sign in to lock in your mission.</p>
-    <button class="btn btn-google w-full mb-3" style="padding:13px" onclick="openGoogleLogin()">
-      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-      Continue with Google
-    </button>
-    <div id="googleLoginBox" style="display:none" class="mb-3">
-      <input type="email" id="googleEmailInput" placeholder="your.email@gmail.com" class="w-full mb-2">
-      <button class="btn btn-ghost w-full" onclick="loginWithGoogle()">Sign in</button>
-    </div>
-    <div class="flex items-center gap-3 my-4"><div class="flex-1 h-px bg-[#262626]"></div><span class="text-[10px] text-gray-600 font-mono uppercase">or email</span><div class="flex-1 h-px bg-[#262626]"></div></div>
+    <p class="text-gray-400 text-sm mb-6">Sign in with the same email and password on any device — your progress syncs automatically.</p>
+    <div class="flex items-center gap-3 my-4"><div class="flex-1 h-px bg-[#262626]"></div><span class="text-[10px] text-gray-600 font-mono uppercase">email &amp; password</span><div class="flex-1 h-px bg-[#262626]"></div></div>
     <input type="email" id="loginEmail" placeholder="Email address" class="w-full mb-2">
-    <input type="password" id="loginPass" placeholder="Password (stored locally only)" class="w-full mb-4">
-    <button class="btn btn-primary w-full" onclick="loginWithEmail()">Sign in with Email →</button>
+    <input type="password" id="loginPass" placeholder="Password (min 6 characters)" class="w-full mb-4">
+    <button class="btn btn-primary w-full" onclick="loginWithEmail()">Sign in →</button>
+    <button class="btn btn-ghost w-full mt-2" onclick="createAccount()">Create new account</button>
+    <button class="btn btn-ghost w-full mt-2" onclick="forgotPassword()" style="font-size:12px">Forgot password?</button>
     <button class="btn btn-ghost w-full mt-2" onclick="loginAsGuest()">Continue as Guest</button>
     <p class="text-[10px] text-gray-600 mt-4 font-mono text-center">✝ "Commit your work to the Lord" — Proverbs 16:3</p>
   </div>
@@ -845,8 +839,21 @@ let schedMode = 'weekday';
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth();
 
+window.__cloudLocked = true; /* blocks timestamp bumps until the first cloud check finishes */
+setTimeout(() => { if (!window.cloud) window.__cloudLocked = false; }, 6000);
 function saveState(){
+ if (!window.__cloudLocked) state.updatedAt = Date.now();
  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){ console.warn('save failed', e); }
+ if (window.cloudPush) window.cloudPush();
+}
+function applyCloudState(json, ts){
+ const parsed = JSON.parse(json);
+ const merged = { ...JSON.parse(JSON.stringify(defaultData)), ...parsed };
+ merged.schedules = { weekday: parsed.schedules?.weekday || defaultWeekdaySchedule(), sunday: parsed.schedules?.sunday || defaultSundaySchedule() };
+ merged.user = state.user;
+ merged.updatedAt = ts;
+ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch(e){}
+ location.reload();
 }
 
 function showToast(msg){
@@ -870,12 +877,29 @@ function loginWithGoogle(){
  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid Gmail address'); return; }
  finishLogin(email, 'google');
 }
-function loginWithEmail(){
+function readCreds(){
  const email = document.getElementById('loginEmail').value.trim();
  const pass = document.getElementById('loginPass').value;
- if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email'); return; }
- if (pass.length < 4) { showToast('Password must be at least 4 characters'); return; }
- finishLogin(email, 'email');
+ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email'); return null; }
+ return { email, pass };
+}
+function loginWithEmail(){
+ const c = readCreds(); if (!c) return;
+ if (c.pass.length < 6) { showToast('Password must be at least 6 characters'); return; }
+ if (!window.cloud) { showToast('Connecting… check internet and try again'); return; }
+ cloud.signIn(c.email, c.pass);
+}
+function createAccount(){
+ const c = readCreds(); if (!c) return;
+ if (c.pass.length < 6) { showToast('Password must be at least 6 characters'); return; }
+ if (!window.cloud) { showToast('Connecting… check internet and try again'); return; }
+ cloud.signUp(c.email, c.pass);
+}
+function forgotPassword(){
+ const email = document.getElementById('loginEmail').value.trim();
+ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Type your email above first'); return; }
+ if (!window.cloud) { showToast('Connecting… check internet and try again'); return; }
+ cloud.reset(email);
 }
 function loginAsGuest(){ finishLogin('guest@local.device', 'guest'); }
 function finishLogin(email, provider){
@@ -887,7 +911,12 @@ function finishLogin(email, provider){
  scheduleSync('login');
 }
 function logout(){
- if (!confirm('Sign out? Your saved data stays on this device.')) return;
+ const cloudUser = state.user && state.user.provider === 'firebase';
+ if (!confirm(cloudUser ? 'Sign out? Your data is safely saved in the cloud.' : 'Sign out? Your saved data stays on this device.')) return;
+ if (cloudUser && window.cloud) {
+  cloud.signOut().then(() => { localStorage.removeItem(STORAGE_KEY); location.reload(); });
+  return;
+ }
  state.user = null;
  saveState();
  document.getElementById('loginScreen').classList.remove('hide');
@@ -1841,8 +1870,13 @@ function exportCSV(){
 }
 function resetData(){
  if (!confirm('Reset ALL tracker data? This cannot be undone.')) return;
- localStorage.removeItem(STORAGE_KEY);
- location.reload();
+ const user = state.user;
+ const finish = () => {
+  localStorage.removeItem(STORAGE_KEY);
+  if (user) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ user })); } catch(e){} }
+  location.reload();
+ };
+ if (user && user.provider === 'firebase' && window.cloud) { cloud.wipe().then(finish); } else { finish(); }
 }
 
 /* ============ INIT ============ */
@@ -1864,12 +1898,10 @@ function init(){
 window.addEventListener('DOMContentLoaded', init);
 </script>
   <script type="module">
-  // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-  // Your web app's Firebase configuration
   const firebaseConfig = {
     apiKey: "AIzaSyAljf9qQzdGE_tK9lSIPat1Ye26bcYXeak",
     authDomain: "fmgzsprint.firebaseapp.com",
@@ -1879,8 +1911,109 @@ window.addEventListener('DOMContentLoaded', init);
     appId: "1:45469023139:web:cbea880ff8be9a2992f816"
   };
 
-  // Initialize Firebase
   const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  let currentUser = null;
+  let pushTimer = null;
+
+  const ref = () => doc(db, 'users', currentUser.uid);
+  const errMsg = (code) => ({
+    'auth/invalid-credential': 'Wrong email or password',
+    'auth/wrong-password': 'Wrong email or password',
+    'auth/user-not-found': 'No account found — tap Create new account',
+    'auth/email-already-in-use': 'Account exists — tap Sign in instead',
+    'auth/weak-password': 'Password must be at least 6 characters',
+    'auth/invalid-email': 'Enter a valid email',
+    'auth/too-many-requests': 'Too many attempts — wait a few minutes',
+    'auth/network-request-failed': 'No internet connection',
+    'auth/operation-not-allowed': 'Email/Password sign-in is not enabled in Firebase'
+  })[code] || 'Something went wrong — try again';
+
+  async function push() {
+    if (!currentUser) return;
+    if (!state.updatedAt) {
+      state.updatedAt = Date.now();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    const copy = { ...state };
+    delete copy.user;
+    await setDoc(ref(), { data: JSON.stringify(copy), updatedAt: state.updatedAt });
+  }
+
+  /* returns true if the page is reloading with newer cloud data */
+  async function pull() {
+    try {
+      const snap = await getDoc(ref());
+      const localTs = state.updatedAt || 0;
+      if (snap.exists()) {
+        const d = snap.data();
+        const cloudTs = d.updatedAt || 0;
+        if (cloudTs > localTs) { applyCloudState(d.data, cloudTs); return true; }
+        if (localTs > cloudTs) await push();
+      } else {
+        await push();
+      }
+    } catch (e) {
+      console.warn('cloud pull failed', e);
+      showToast('Cloud sync problem — check internet');
+    }
+    return false;
+  }
+
+  window.cloudPush = function () {
+    if (!currentUser || window.__cloudLocked) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => push().catch(e => console.warn('cloud push failed', e)), 1500);
+  };
+
+  window.cloud = {
+    async signIn(email, pass) {
+      try { await signInWithEmailAndPassword(auth, email, pass); }
+      catch (e) { showToast(errMsg(e.code)); }
+    },
+    async signUp(email, pass) {
+      try { await createUserWithEmailAndPassword(auth, email, pass); showToast('Account created ✓'); }
+      catch (e) { showToast(errMsg(e.code)); }
+    },
+    async reset(email) {
+      try { await sendPasswordResetEmail(auth, email); showToast('Reset link sent — check your email'); }
+      catch (e) { showToast(errMsg(e.code)); }
+    },
+    async signOut() {
+      clearTimeout(pushTimer);
+      try { if (!window.__cloudLocked) await push(); } catch (e) {}
+      await signOut(auth);
+    },
+    async wipe() {
+      clearTimeout(pushTimer);
+      try { if (currentUser) await deleteDoc(ref()); } catch (e) { console.warn(e); }
+    }
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    if (user) {
+      window.__cloudLocked = true;
+      state.user = { email: user.email, provider: 'firebase', since: (state.user && state.user.since) || todayStr() };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      document.getElementById('loginScreen').classList.add('hide');
+      updateUserUI();
+      const reloading = await pull();
+      if (!reloading) { window.__cloudLocked = false; showToast('Signed in — synced ✓'); }
+    } else {
+      if (state.user && state.user.provider === 'firebase') {
+        state.user = null;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        document.getElementById('loginScreen').classList.remove('hide');
+      }
+      window.__cloudLocked = false;
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && currentUser && !window.__cloudLocked) pull();
+  });
 </script>
   
 </body>

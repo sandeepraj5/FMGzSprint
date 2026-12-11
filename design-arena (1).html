@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FMGE 2027 Study Tracker — Path to 270+/300</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--bg-2:#141414;--card:#161616;--line:#262626;--ink:#ffffff;--muted:#9a9a9a;--accent:#d4ff3a;--accent-2:#ff4d2e;--accent-3:#7c5cff;--good:#d4ff3a;--warn:#ffb020;--bad:#ff4d2e;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+.font-display{font-family:'Archivo Black',sans-serif;letter-spacing:-.02em;line-height:.92}
+.font-mono{font-family:'JetBrains Mono',monospace}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.04;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.card-hover{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card-hover:hover{transform:translateY(-3px);border-color:#3a3a3a;box-shadow:0 18px 50px -20px rgba(0,0,0,.8)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.02em;padding:11px 18px;border-radius:12px;transition:transform .15s ease,filter .15s ease;cursor:pointer;border:none}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#0a0a0a}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;border:1px solid #333;color:#fff}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn-coral{background:var(--accent-2);color:#fff}
+.btn-google{background:#fff;color:#111;border:none}
+.btn-google:hover{filter:brightness(.95)}
+.nav-item{position:relative;font-weight:700;font-size:13px;letter-spacing:.02em;color:#9a9a9a;padding:10px 14px;border-radius:10px;transition:all .2s;cursor:pointer;white-space:nowrap}
+.nav-item:hover{color:#fff;background:#1a1a1a}
+.nav-item.active{color:#0a0a0a;background:var(--accent)}
+.progress-track{height:10px;background:#222;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#a8e600);border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.progress-fill.coral{background:linear-gradient(90deg,var(--accent-2),#ff8a3a)}
+.progress-fill.violet{background:linear-gradient(90deg,var(--accent-3),#b59cff)}
+.tab-content{display:none;animation:fade .4s ease}
+.tab-content.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+input,select,textarea{background:#0f0f0f;border:1px solid #2a2a2a;color:#fff;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8a8a8a;font-weight:700;text-align:left;padding:14px 12px;border-bottom:1px solid #2a2a2a}
+td{padding:13px 12px;border-bottom:1px solid #1c1c1c;font-size:14px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr.row-edit:hover{background:#181818}
+.marquee{display:flex;gap:48px;animation:scroll 38s linear infinite;white-space:nowrap}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.countdown-digit{font-family:'Archivo Black',sans-serif;font-size:clamp(40px,8vw,84px);line-height:1;color:var(--accent);text-shadow:0 0 40px rgba(212,255,58,.25)}
+.bible-card{background:linear-gradient(135deg,#161616,#0e0e0e);border:1px solid #2a2a2a;border-left:4px solid var(--accent)}
+.badge-weak{background:rgba(255,77,46,.15);color:#ff7a5c;border:1px solid rgba(255,77,46,.4)}
+.badge-mid{background:rgba(255,176,32,.15);color:#ffc24d;border:1px solid rgba(255,176,32,.4)}
+.badge-strong{background:rgba(212,255,58,.15);color:var(--accent);border:1px solid rgba(212,255,58,.4)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.toast{position:fixed;bottom:24px;right:24px;background:#1a1a1a;border:1px solid var(--accent);color:var(--accent);padding:14px 20px;border-radius:12px;font-weight:700;z-index:99;transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.toast.show{transform:translateY(0)}
+.ring-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.schedule-row{display:grid;grid-template-columns:100px 1fr auto auto;gap:12px;align-items:center;padding:10px 14px;border-radius:10px;border:1px solid #1f1f1f;background:#101010;transition:all .2s}
+.schedule-row:hover{border-color:#333}
+.schedule-row.done{opacity:.55}
+.schedule-row.done .sched-label{text-decoration:line-through}
+.schedule-row.editing{border-color:var(--accent)}
+.checkbox{width:22px;height:22px;border-radius:6px;border:2px solid #333;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.checkbox.checked{background:var(--accent);border-color:var(--accent)}
+.checkbox.checked::after{content:'✓';color:#0a0a0a;font-weight:900;font-size:14px}
+.sticky-nav{position:sticky;top:0;z-index:30;background:rgba(10,10,10,.9);backdrop-filter:blur(14px);border-bottom:1px solid #1f1f1f}
+.week-card{cursor:pointer;transition:all .25s}
+.week-card:hover{border-color:var(--accent)}
+.week-card.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.stat-num{font-family:'Archivo Black',sans-serif;font-size:clamp(32px,5vw,56px);line-height:1}
+.verse-rot{transition:opacity .5s ease}
+.accent-text{color:var(--accent)}
+.coral-text{color:var(--accent-2)}
+.violet-text{color:var(--accent-3)}
+.gradient-text{background:linear-gradient(90deg,var(--accent),#a8e600);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-scroll::-webkit-scrollbar{height:0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-cell{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;font-size:12px;border:1px solid transparent;position:relative;cursor:default}
+.cal-cell.today{background:var(--accent);color:#0a0a0a;font-weight:900}
+.cal-cell.holiday{border-color:rgba(255,77,46,.5);color:#ff9a7a}
+.cal-cell.holiday.today{background:var(--accent);color:#0a0a0a}
+.cal-cell .hdot{position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--accent-2)}
+.cal-cell.today .hdot{background:#0a0a0a}
+.login-screen{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 30% 20%,#141414,#060606);display:flex;align-items:center;justify-content:center;padding:16px}
+.login-screen.hide{display:none}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent-3);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;cursor:pointer}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#555;display:inline-block}
+.sync-dot.on{background:var(--accent);box-shadow:0 0 8px rgba(212,255,58,.6)}
+@media(max-width:768px){.schedule-row{grid-template-columns:82px 1fr auto auto}th,td{padding:10px 8px;font-size:12px}.stat-num{font-size:36px}.cal-cell{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div class="login-screen" id="loginScreen">
+  <div class="card p-8 md:p-10 w-full max-w-md" style="box-shadow:0 30px 80px -20px rgba(0,0,0,.9)">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-12 h-12 rounded-xl flex items-center justify-center font-display text-black text-xl" style="background:var(--accent)">F</div>
+      <div>
+        <div class="font-display text-lg leading-none">FMGE <span style="color:var(--accent)">2027</span></div>
+        <div class="text-[10px] text-gray-500 font-mono uppercase tracking-widest mt-1">270+/300 Mission</div>
+      </div>
+    </div>
+    <h2 class="font-display text-3xl mb-2">SIGN IN TO<br><span class="gradient-text">CONTINUE</span></h2>
+    <p class="text-gray-400 text-sm mb-6">Your progress syncs to Google Sheets and persists on this device. Sign in to lock in your mission.</p>
+    <button class="btn btn-google w-full mb-3" style="padding:13px" onclick="openGoogleLogin()">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <div id="googleLoginBox" style="display:none" class="mb-3">
+      <input type="email" id="googleEmailInput" placeholder="your.email@gmail.com" class="w-full mb-2">
+      <button class="btn btn-ghost w-full" onclick="loginWithGoogle()">Sign in</button>
+    </div>
+    <div class="flex items-center gap-3 my-4"><div class="flex-1 h-px bg-[#262626]"></div><span class="text-[10px] text-gray-600 font-mono uppercase">or email</span><div class="flex-1 h-px bg-[#262626]"></div></div>
+    <input type="email" id="loginEmail" placeholder="Email address" class="w-full mb-2">
+    <input type="password" id="loginPass" placeholder="Password (stored locally only)" class="w-full mb-4">
+    <button class="btn btn-primary w-full" onclick="loginWithEmail()">Sign in with Email →</button>
+    <button class="btn btn-ghost w-full mt-2" onclick="loginAsGuest()">Continue as Guest</button>
+    <p class="text-[10px] text-gray-600 mt-4 font-mono text-center">✝ "Commit your work to the Lord" — Proverbs 16:3</p>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="sticky-nav">
+  <div class="max-w-[1400px] mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center font-display text-black text-xl" style="background:var(--accent)">F</div>
+      <div>
+        <div class="font-display text-base md:text-lg leading-none">FMGE <span style="color:var(--accent)">2027</span></div>
+        <div class="text-[10px] md:text-xs text-gray-500 font-mono uppercase tracking-widest">270+/300 Mission</div>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-2 text-xs font-mono text-gray-400">
+      <span class="ring-dot" style="background:var(--accent)"></span>
+      <span id="todayDate">—</span>
+      <span class="text-gray-700">|</span>
+      <span id="daysRemaining" class="text-white font-bold">—</span>
+      <span>days to exam</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="sync-dot" id="syncDot" title="Google Sheets sync"></span>
+      <button class="btn btn-ghost" onclick="openSheetsModal()" title="Google Sheets sync settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3h18v18H3zM3 9h18M9 9v12"/></svg>
+        <span class="hidden sm:inline">Sheets</span>
+      </button>
+      <button class="btn btn-ghost" onclick="exportCSV()" title="Export all data as CSV">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+        <span class="hidden sm:inline">Export</span>
+      </button>
+      <button class="btn btn-ghost" onclick="resetData()" title="Reset all stored data">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
+      </button>
+      <div class="avatar" id="userAvatar" onclick="logout()" title="Click to sign out">?</div>
+    </div>
+  </div>
+  <nav class="max-w-[1400px] mx-auto px-4 md:px-8 pb-3 flex gap-1 overflow-x-auto nav-scroll">
+    <div class="nav-item active" data-tab="dashboard">Dashboard</div>
+    <div class="nav-item" data-tab="faith">Faith &amp; Prayer</div>
+    <div class="nav-item" data-tab="daily">Daily Tracker</div>
+    <div class="nav-item" data-tab="schedule">12-Hour Schedule</div>
+    <div class="nav-item" data-tab="plan">8-Week Plan</div>
+    <div class="nav-item" data-tab="subjects">Subjects</div>
+    <div class="nav-item" data-tab="mcq">MCQ Targets</div>
+    <div class="nav-item" data-tab="mocks">Mock Tests</div>
+    <div class="nav-item" data-tab="revision">Spaced Revision</div>
+    <div class="nav-item" data-tab="review">Weekly Review</div>
+    <div class="nav-item" data-tab="countdown">Final 15 Days</div>
+  </nav>
+</header>
+
+<!-- VERSE MARQUEE -->
+<div class="border-b border-[#1f1f1f] py-3 overflow-hidden bg-[#0c0c0c] relative z-2">
+  <div class="marquee text-sm font-semibold text-gray-300">
+    <span>✝ "I can do all things through Christ who strengthens me." — Philippians 4:13</span>
+    <span class="text-[var(--accent)]">▸ TARGET: 270+/300</span>
+    <span>✝ "Commit your work to the Lord, and your plans will be established." — Proverbs 16:3</span>
+    <span class="text-[var(--accent-2)]">▸ EVERY MCQ IS A STEP CLOSER</span>
+    <span>✝ "For God has not given us a spirit of fear, but of power and of love and of a sound mind." — 2 Timothy 1:7</span>
+    <span class="text-[var(--accent)]">▸ TARGET: 270+/300</span>
+    <span>✝ "I can do all things through Christ who strengthens me." — Philippians 4:13</span>
+    <span class="text-[var(--accent)]">▸ TARGET: 270+/300</span>
+    <span>✝ "Commit your work to the Lord, and your plans will be established." — Proverbs 16:3</span>
+    <span class="text-[var(--accent-2)]">▸ EVERY MCQ IS A STEP CLOSER</span>
+    <span>✝ "For God has not given us a spirit of fear, but of power and of love and of a sound mind." — 2 Timothy 1:7</span>
+    <span class="text-[var(--accent)]">▸ TARGET: 270+/300</span>
+  </div>
+</div>
+
+<main class="max-w-[1400px] mx-auto px-4 md:px-8 py-8 md:py-12 relative z-2">
+
+<!-- ============ DASHBOARD ============ -->
+<section id="tab-dashboard" class="tab-content active">
+  <div class="mb-8 md:mb-12">
+    <div class="pill" style="background:rgba(212,255,58,.1);color:var(--accent);border:1px solid rgba(212,255,58,.3)">▸ MISSION ACTIVE</div>
+    <h1 class="font-display text-[44px] md:text-[88px] mt-4 leading-[0.9]">PATH TO<br><span class="gradient-text" id="goalHeadline">270+</span></h1>
+    <p class="text-gray-400 mt-4 max-w-2xl text-base md:text-lg">Your study command center for FMGE Jan/Feb 2027. Today is <span class="text-white font-bold" id="dashTodayFull">—</span>. Every subject, every MCQ, every revision — tracked, calculated, and accountable before God.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+    <div class="card card-hover p-6 lg:col-span-2 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 rounded-full opacity-20" style="background:radial-gradient(circle,var(--accent),transparent 70%);transform:translate(30%,-30%)"></div>
+      <div class="pill" style="background:rgba(255,77,46,.12);color:var(--accent-2);border:1px solid rgba(255,77,46,.3)">EXAM COUNTDOWN</div>
+      <div class="flex items-end gap-4 mt-4">
+        <div class="countdown-digit" id="bigCountdown">--</div>
+        <div class="pb-3">
+          <div class="font-display text-2xl md:text-3xl">DAYS LEFT</div>
+          <div class="text-gray-500 text-sm font-mono" id="examDateText">Exam date: TBD</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+        <div>
+          <label class="text-[10px] uppercase tracking-widest text-gray-500 font-mono block mb-1">Exam date (edit anytime)</label>
+          <input type="date" id="examDateInput" class="w-full" onchange="setExamDate(this.value)">
+        </div>
+        <div>
+          <label class="text-[10px] uppercase tracking-widest text-gray-500 font-mono block mb-1">Goal score /300 (edit anytime)</label>
+          <input type="number" id="goalInput" min="100" max="300" class="w-full" onchange="setGoal(this.value)">
+        </div>
+        <div class="flex items-end">
+          <button class="btn btn-primary w-full" onclick="saveMissionSettings()">💾 Save Settings</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-3 mt-5">
+        <div class="bg-[#0f0f0f] rounded-xl p-3 border border-[#222]">
+          <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Started</div>
+          <div class="font-bold mt-1 text-sm">Dec 7, 2026</div>
+        </div>
+        <div class="bg-[#0f0f0f] rounded-xl p-3 border border-[#222]">
+          <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Week</div>
+          <div class="font-bold mt-1 text-sm" id="currentWeek">—</div>
+        </div>
+        <div class="bg-[#0f0f0f] rounded-xl p-3 border border-[#222]">
+          <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Goal</div>
+          <div class="font-bold mt-1 text-sm accent-text" id="goalDisplay">270+/300</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-hover p-6">
+      <div class="pill" style="background:rgba(124,92,255,.12);color:var(--accent-3);border:1px solid rgba(124,92,255,.3)">OVERALL PROGRESS</div>
+      <div class="flex items-baseline gap-2 mt-4">
+        <div class="stat-num accent-text" id="overallProgress">0%</div>
+      </div>
+      <div class="progress-track mt-4"><div class="progress-fill" id="overallBar" style="width:0%"></div></div>
+      <div class="grid grid-cols-2 gap-3 mt-4">
+        <div><div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Subjects Done</div><div class="font-bold mt-1" id="subjectsDone">0 / 0</div></div>
+        <div><div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Total MCQs</div><div class="font-bold mt-1" id="totalMcqsDone">0</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TODAY'S PROGRESS -->
+  <div class="card card-hover p-5 md:p-7 mb-6" style="border-left:4px solid var(--accent)">
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+      <div>
+        <div class="pill" style="background:rgba(212,255,58,.12);color:var(--accent);border:1px solid rgba(212,255,58,.3)">▸ TODAY'S PROGRESS</div>
+        <div class="font-display text-2xl mt-2" id="todayHeaderBig">—</div>
+      </div>
+      <div class="text-right">
+        <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Today Completion</div>
+        <div class="stat-num accent-text" id="todayPct">0%</div>
+      </div>
+    </div>
+    <div class="progress-track mb-4"><div class="progress-fill" id="todayBar" style="width:0%"></div></div>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+      <div class="bg-[#0f0f0f] rounded-xl p-3 border border-[#222]"><div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Schedule Done</div><div class="font-bold mt-1" id="todaySchedDone">0 / 0</div></div>
+      <div class="bg-[#0f0f0f] rounded-xl p-3 border border-[#222]"><div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Hours Today</div><div class="font-bold mt-1" id="todayHours">0h</div></div>
+      <div class="bg-[#0f0f0f] rounded-xl p-3 border border-[#222]"><div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">MCQs Today</div><div class="font-bold mt-1" id="todayMcq">0</div></div>
+      <div class="bg-[#0f0f0f] rounded-xl p-3 border border-[#222]"><div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Accuracy Today</div><div class="font-bold mt-1 accent-text" id="todayAcc">0%</div></div>
+      <div class="bg-[#0f0f0f] rounded-xl p-3 border border-[#222]"><div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Daily Goal</div><div class="font-bold mt-1 violet-text" id="todayGoalMcq">200 MCQ</div></div>
+    </div>
+    <div class="text-xs text-gray-500 mt-3 font-mono">✓ Auto-saved &amp; persists after refresh · synced to Google Sheets daily</div>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="card card-hover p-5">
+      <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Avg Accuracy</div>
+      <div class="stat-num mt-2" id="avgAccuracy">0%</div>
+      <div class="text-xs text-gray-500 mt-1" id="avgAccuracySub">— correct</div>
+    </div>
+    <div class="card card-hover p-5">
+      <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Mock Avg</div>
+      <div class="stat-num mt-2 coral-text" id="mockAvg">0</div>
+      <div class="text-xs text-gray-500 mt-1" id="mockAvgSub">/ 300 · 0 tests</div>
+    </div>
+    <div class="card card-hover p-5">
+      <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Study Hours</div>
+      <div class="stat-num mt-2 violet-text" id="studyHours">0h</div>
+      <div class="text-xs text-gray-500 mt-1" id="studyHoursSub">logged total</div>
+    </div>
+    <div class="card card-hover p-5">
+      <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Revisions Due</div>
+      <div class="stat-num mt-2" id="revisionsDue" style="color:var(--warn)">0</div>
+      <div class="text-xs text-gray-500 mt-1">spaced items pending</div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+    <div class="card p-5 md:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div><div class="font-display text-xl">SUBJECT PROGRESS</div><div class="text-xs text-gray-500 mt-1">% completion per subject</div></div>
+        <div class="pill" style="background:#1a1a1a;color:#aaa;border:1px solid #2a2a2a">LIVE</div>
+      </div>
+      <div style="height:280px"><canvas id="subjectChart"></canvas></div>
+    </div>
+    <div class="card p-5 md:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div><div class="font-display text-xl">MOCK TEST TREND</div><div class="text-xs text-gray-500 mt-1">score progression /300</div></div>
+        <div class="pill" style="background:#1a1a1a;color:#aaa;border:1px solid #2a2a2a">LIVE</div>
+      </div>
+      <div style="height:280px"><canvas id="mockChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
+    <div class="card p-5 md:p-6 lg:col-span-2">
+      <div class="font-display text-xl mb-1">WEEKLY MCQ PERFORMANCE</div>
+      <div class="text-xs text-gray-500 mb-4">correct vs incorrect — last 7 days</div>
+      <div style="height:240px"><canvas id="weeklyMcqChart"></canvas></div>
+    </div>
+    <div class="card p-5 md:p-6">
+      <div class="font-display text-xl mb-4">PRIORITIES</div>
+      <div id="priorityList" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="card p-5 md:p-7 mb-6">
+    <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+      <div>
+        <div class="font-display text-2xl">STUDY CALENDAR 🇮🇳</div>
+        <div class="text-xs text-gray-500 mt-1">Today highlighted · Indian holidays marked <span class="coral-text">●</span></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="btn btn-ghost" onclick="shiftMonth(-1)">←</button>
+        <div class="font-display text-lg px-2" id="calTitle">—</div>
+        <button class="btn btn-ghost" onclick="shiftMonth(1)">→</button>
+        <button class="btn btn-ghost" onclick="goToToday()">Today</button>
+      </div>
+    </div>
+    <div class="cal-grid mb-2 text-[10px] uppercase font-mono text-gray-500">
+      <div class="text-center py-1">Sun</div><div class="text-center py-1">Mon</div><div class="text-center py-1">Tue</div><div class="text-center py-1">Wed</div><div class="text-center py-1">Thu</div><div class="text-center py-1">Fri</div><div class="text-center py-1">Sat</div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="mt-4" id="holidayList"></div>
+  </div>
+
+  <!-- PREVIOUS DAY PROGRESS -->
+  <div class="card p-5 md:p-7" style="border-left:4px solid var(--accent-3)">
+    <div class="font-display text-xl mb-1">PREVIOUS DAYS</div>
+    <div class="text-xs text-gray-500 mb-4">Yesterday's completed work stays here. Today starts fresh.</div>
+    <div id="prevDaysList" class="space-y-3"></div>
+  </div>
+</section>
+
+<!-- ============ FAITH & PRAYER ============ -->
+<section id="tab-faith" class="tab-content">
+  <div class="mb-8">
+    <div class="pill" style="background:rgba(212,255,58,.12);color:var(--accent);border:1px solid rgba(212,255,58,.3)">✝ FAITH</div>
+    <h2 class="font-display text-4xl md:text-6xl mt-3">FAITH &amp; PRAYER</h2>
+    <p class="text-gray-400 mt-3">"She shall give to thy head an ornament of grace: a crown of glory shall she deliver to thee." — Proverbs 4:9</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+    <div class="card bible-card p-6">
+      <div class="pill mb-3" style="background:rgba(212,255,58,.12);color:var(--accent);border:1px solid rgba(212,255,58,.3)">VERSE OF THE DAY</div>
+      <div class="font-display text-2xl leading-tight verse-rot" id="dailyVerse">"I can do all things through Christ who strengthens me."</div>
+      <div class="text-sm text-gray-500 mt-4 font-mono" id="dailyVerseRef">— Philippians 4:13</div>
+      <button class="btn btn-ghost mt-5" onclick="rotateVerse()">↻ New Verse</button>
+    </div>
+    <div class="card p-6">
+      <div class="pill mb-3" style="background:rgba(124,92,255,.12);color:var(--accent-3);border:1px solid rgba(124,92,255,.3)">DAILY AFFIRMATION</div>
+      <div class="font-display text-2xl leading-tight verse-rot" id="affirmText">"God has given me a sound mind. I will study with clarity and remember everything I learn."</div>
+      <button class="btn btn-ghost mt-5" onclick="rotateAffirm()">↻ New Affirmation</button>
+    </div>
+  </div>
+  <div class="card p-5 md:p-7 mb-6">
+    <div class="font-display text-2xl mb-4">PRAYER POINTS</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div class="flex gap-3 items-start p-3 rounded-xl bg-[#0f0f0f] border border-[#222]"><span class="text-[var(--accent)] text-xl">✝</span><div><div class="font-bold text-sm">For Memory &amp; Retention</div><div class="text-xs text-gray-400 mt-1">"Lord, bless the work of my hands. Let every topic I study remain sharp in my mind."</div></div></div>
+      <div class="flex gap-3 items-start p-3 rounded-xl bg-[#0f0f0f] border border-[#222]"><span class="text-[var(--accent)] text-xl">✝</span><div><div class="font-bold text-sm">For Discipline</div><div class="text-xs text-gray-400 mt-1">"Father, give me the strength to wake, study and stay focused on the mission you placed in my heart."</div></div></div>
+      <div class="flex gap-3 items-start p-3 rounded-xl bg-[#0f0f0f] border border-[#222]"><span class="text-[var(--accent)] text-xl">✝</span><div><div class="font-bold text-sm">For Calm Before Exam</div><div class="text-xs text-gray-400 mt-1">"Cast all my anxiety on You. I will not fear — I am Your child, equipped and called."</div></div></div>
+      <div class="flex gap-3 items-start p-3 rounded-xl bg-[#0f0f0f] border border-[#222]"><span class="text-[var(--accent)] text-xl">✝</span><div><div class="font-bold text-sm">For Wisdom In MCQs</div><div class="text-xs text-gray-400 mt-1">"Lord, grant me discernment between close options. May I see the pattern, not just the answer."</div></div></div>
+    </div>
+  </div>
+  <div class="card p-5 md:p-7">
+    <div class="font-display text-2xl mb-4">PRAYER JOURNAL</div>
+    <textarea id="prayerEntry" rows="4" class="w-full" placeholder="Write your prayer, gratitude, or a verse God placed on your heart today..."></textarea>
+    <button class="btn btn-primary mt-3" onclick="savePrayer()">💾 + Save Entry</button>
+    <div class="space-y-3 mt-5" id="prayerList"></div>
+  </div>
+</section>
+
+<!-- ============ DAILY TRACKER ============ -->
+<section id="tab-daily" class="tab-content">
+  <div class="mb-8">
+    <div class="pill" style="background:rgba(212,255,58,.1);color:var(--accent);border:1px solid rgba(212,255,58,.3)">▸ TODAY</div>
+    <h2 class="font-display text-4xl md:text-6xl mt-3">DAILY STUDY TRACKER</h2>
+    <p class="text-gray-400 mt-3">Log what you studied, MCQs solved, hours invested. Everything auto-saves and syncs to Google Sheets daily. <span class="text-white font-mono" id="dailyTodayDate"></span></p>
+  </div>
+  <div class="card p-5 md:p-7 mb-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">Date</label><input type="date" id="dailyDate" class="w-full mt-2"></div>
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">Subject</label><select id="dailySubject" class="w-full mt-2"></select></div>
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">Topic / Weak Area</label><input type="text" id="dailyTopic" placeholder="e.g. Cardiac arrhythmias" class="w-full mt-2"></div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-5">
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">Hours</label><input type="number" id="dailyHours" min="0" step="0.5" placeholder="0" class="w-full mt-2"></div>
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">MCQs Attempted</label><input type="number" id="dailyMcq" min="0" placeholder="0" class="w-full mt-2"></div>
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">Correct</label><input type="number" id="dailyCorrect" min="0" placeholder="0" class="w-full mt-2"></div>
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">Incorrect</label><input type="number" id="dailyIncorrect" min="0" placeholder="0" class="w-full mt-2"></div>
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">Notes</label><input type="text" id="dailyNotes" placeholder="Insight / verse" class="w-full mt-2"></div>
+    </div>
+    <div class="flex flex-wrap gap-3 items-center">
+      <button class="btn btn-primary" onclick="addDailyEntry()">💾 + Log Study Session</button>
+      <div class="text-xs text-gray-500 font-mono ml-auto">Auto-saved · Sheets sync daily</div>
+    </div>
+  </div>
+  <div class="card p-5 md:p-7">
+    <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+      <div class="font-display text-2xl">SESSION LOG</div>
+      <div class="flex gap-2">
+        <div class="pill" style="background:#1a1a1a;color:#aaa;border:1px solid #2a2a2a"><span id="totalEntries">0</span> entries</div>
+        <div class="pill" style="background:rgba(212,255,58,.12);color:var(--accent);border:1px solid rgba(212,255,58,.3)"><span id="todayAccuracy">0%</span> today</div>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table>
+        <thead><tr><th>Date</th><th>Subject</th><th>Topic</th><th>Hrs</th><th>MCQ</th><th>Correct</th><th>Wrong</th><th>Acc</th><th></th></tr></thead>
+        <tbody id="dailyTableBody"></tbody>
+      </table>
+    </div>
+    <div id="dailyEmpty" class="text-center py-10 text-gray-500 text-sm hidden">No sessions yet. Start your first study log above — every MCQ counts. ✝</div>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section id="tab-schedule" class="tab-content">
+  <div class="mb-8">
+    <div class="pill" style="background:rgba(124,92,255,.12);color:var(--accent-3);border:1px solid rgba(124,92,255,.3)">▸ DAILY RHYTHM</div>
+    <h2 class="font-display text-4xl md:text-6xl mt-3">12-HOUR STUDY SCHEDULE</h2>
+    <p class="text-gray-400 mt-3">Fully editable — tap ✎ on any row to change the time (12-hour AM/PM) or label, then Save. Checked items auto-save and count toward today's dashboard progress.</p>
+  </div>
+  <div class="flex gap-3 mb-6 flex-wrap">
+    <button class="btn btn-primary" id="schedWeekdayBtn" onclick="setScheduleMode('weekday')">Weekday Schedule</button>
+    <button class="btn btn-ghost" id="schedSundayBtn" onclick="setScheduleMode('sunday')">Sunday — Light Study</button>
+    <button class="btn btn-ghost" onclick="resetScheduleToDefault()">↺ Reset to Default</button>
+    <button class="btn btn-primary" onclick="addScheduleRow()">+ Add Row</button>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <div class="card p-5 md:p-6 lg:col-span-2">
+      <div class="flex items-center justify-between mb-5 flex-wrap gap-2">
+        <div class="font-display text-2xl" id="schedTitle">WEEKDAY · 12 HOURS</div>
+        <div class="pill" id="schedHours" style="background:rgba(212,255,58,.12);color:var(--accent);border:1px solid rgba(212,255,58,.3)">12 study hrs</div>
+      </div>
+      <div class="space-y-2" id="scheduleList"></div>
+    </div>
+    <div class="card card-hover p-5 md:p-6 bible-card">
+      <div class="pill mb-3" style="background:rgba(212,255,58,.12);color:var(--accent);border:1px solid rgba(212,255,58,.3)">✝ DAILY AFFIRMATION</div>
+      <div class="font-display text-xl leading-tight" id="dailyAffirm">"I study with excellence, for the Lord deserves my best."</div>
+      <div class="text-sm text-gray-500 mt-3 font-mono">— personal declaration</div>
+      <hr class="border-[#222] my-5">
+      <div class="text-xs uppercase tracking-widest text-gray-500 font-mono mb-2">Prayer Reminder</div>
+      <div class="text-sm text-gray-300" id="prayerReminder">Begin and end the day with prayer.</div>
+      <hr class="border-[#222] my-5">
+      <div class="text-xs uppercase tracking-widest text-gray-500 font-mono mb-2">Today's Checked Items</div>
+      <div class="text-sm text-gray-300" id="schedTodayCount">0 completed today</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8-WEEK PLAN ============ -->
+<section id="tab-plan" class="tab-content">
+  <div class="mb-8">
+    <div class="pill" style="background:rgba(255,77,46,.12);color:var(--accent-2);border:1px solid rgba(255,77,46,.3)">▸ 8-WEEK ROADMAP</div>
+    <h2 class="font-display text-4xl md:text-6xl mt-3">THE EIGHT WEEKS</h2>
+    <p class="text-gray-400 mt-3">A structured plan from Dec 7, 2026 to FMGE Jan/Feb 2027. Click any week to view and edit its focus, subjects and targets — all saved.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="weekGrid"></div>
+  <div class="card p-5 md:p-7 mt-6" id="weekDetail" style="display:none">
+    <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+      <div class="font-display text-2xl" id="weekDetailTitle">Week —</div>
+      <button class="btn btn-ghost" onclick="document.getElementById('weekDetail').style.display='none'">Close</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">Focus / Theme</label><input type="text" id="weekFocus" class="w-full mt-2"></div>
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">Subjects to Cover</label><input type="text" id="weekSubjects" class="w-full mt-2"></div>
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">MCQ Target</label><input type="number" id="weekMcqTarget" min="0" class="w-full mt-2"></div>
+      <div><label class="text-xs uppercase tracking-widest text-gray-500 font-mono">Mock Tests Planned</label><input type="number" id="weekMocks" min="0" class="w-full mt-2"></div>
+    </div>
+    <label class="text-xs uppercase tracking-widest text-gray-500 font-mono mt-4 block">Notes</label>
+    <textarea id="weekNotes" rows="3" class="w-full mt-2"></textarea>
+    <div class="flex gap-3 mt-4 flex-wrap">
+      <button class="btn btn-primary" onclick="saveWeekDetail()">💾 Save Week Plan</button>
+      <button class="btn btn-ghost" onclick="markWeekComplete()">Mark Week Complete</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUBJECTS ============ -->
+<section id="tab-subjects" class="tab-content">
+  <div class="mb-8">
+    <div class="pill" style="background:rgba(212,255,58,.1);color:var(--accent);border:1px solid rgba(212,255,58,.3)">▸ SUBJECT-WISE CONTROL</div>
+    <h2 class="font-display text-4xl md:text-6xl mt-3">SUBJECT TRACKER</h2>
+    <p class="text-gray-400 mt-3">Add, edit and prioritize. Track weak topics and revision needs — every change is saved instantly.</p>
+  </div>
+  <div class="card p-5 mb-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+      <input type="text" id="newSubject" placeholder="New subject name">
+      <select id="newSubjectPriority"><option value="high">High Priority</option><option value="medium">Medium Priority</option><option value="low">Low Priority</option></select>
+      <input type="number" id="newSubjectTarget" placeholder="Target MCQs" min="0">
+      <button class="btn btn-primary" onclick="addSubject()">💾 + Add Subject</button>
+    </div>
+  </div>
+  <div class="space-y-3" id="subjectList"></div>
+</section>
+
+<!-- ============ MCQ TARGETS ============ -->
+<section id="tab-mcq" class="tab-content">
+  <div class="mb-8">
+    <div class="pill" style="background:rgba(255,176,32,.12);color:var(--warn);border:1px solid rgba(255,176,32,.3)">▸ MCQ ENGINE</div>
+    <h2 class="font-display text-4xl md:text-6xl mt-3">MCQ TARGETS &amp; ACCURACY</h2>
+    <p class="text-gray-400 mt-3">Set your daily MCQ target (saved) and watch accuracy. 10,000+ PYQ practice is the goal.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+    <div class="card p-5">
+      <div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Daily MCQ Target</div>
+      <input type="number" id="dailyMcqTarget" min="0" class="w-full mt-3 text-2xl font-bold">
+      <div class="flex gap-2 mt-3">
+        <button class="btn btn-primary flex-1" onclick="saveMcqTarget()">💾 Save</button>
+      </div>
+      <div class="text-xs text-gray-500 mt-2">Recommended: 150–250 MCQs/day</div>
+    </div>
+    <div class="card p-5">
+      <div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Total MCQs Done</div>
+      <div class="stat-num accent-text mt-2" id="mcqsTotalDone">0</div>
+      <div class="progress-track mt-3"><div class="progress-fill" id="mcqsGoalBar" style="width:0%"></div></div>
+      <div class="text-xs text-gray-500 mt-2" id="mcqsGoalSub">Goal: 10,000</div>
+    </div>
+    <div class="card p-5">
+      <div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Overall Accuracy</div>
+      <div class="stat-num coral-text mt-2" id="mcqsAccuracy">0%</div>
+      <div class="text-xs text-gray-500 mt-2" id="mcqsAccSub">— correct / — attempted</div>
+    </div>
+  </div>
+  <div class="card p-5 md:p-6">
+    <div class="font-display text-xl mb-1">MCQ ACCURACY TREND</div>
+    <div class="text-xs text-gray-500 mb-4">daily accuracy percentage over time</div>
+    <div style="height:300px"><canvas id="accuracyChart"></canvas></div>
+  </div>
+  <div class="card p-5 md:p-6 mt-5">
+    <div class="font-display text-xl mb-4">RECENT MCQ SESSIONS</div>
+    <div class="overflow-x-auto">
+      <table>
+        <thead><tr><th>Date</th><th>Subject</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Accuracy</th></tr></thead>
+        <tbody id="mcqTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOCK TESTS ============ -->
+<section id="tab-mocks" class="tab-content">
+  <div class="mb-8">
+    <div class="pill" style="background:rgba(255,77,46,.12);color:var(--accent-2);border:1px solid rgba(255,77,46,.3)">▸ MOCK PERFORMANCE</div>
+    <h2 class="font-display text-4xl md:text-6xl mt-3">MOCK TEST LOG</h2>
+    <p class="text-gray-400 mt-3">Every mock is a checkpoint. Aim consistently above your goal — tracked &amp; saved.</p>
+  </div>
+  <div class="card p-5 mb-6">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+      <input type="date" id="mockDate">
+      <input type="text" id="mockName" placeholder="Mock name / institute">
+      <input type="number" id="mockScore" placeholder="Score /300" min="0" max="300">
+      <select id="mockMood"><option value="good">Felt confident</option><option value="ok">Felt okay</option><option value="weak">Struggled</option></select>
+      <button class="btn btn-coral" onclick="addMock()">💾 + Log Mock</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="card p-5"><div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Mocks Taken</div><div class="stat-num mt-2" id="mockCount">0</div></div>
+    <div class="card p-5"><div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Average</div><div class="stat-num coral-text mt-2" id="mockAverage">0</div></div>
+    <div class="card p-5"><div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Best Score</div><div class="stat-num accent-text mt-2" id="mockBest">0</div></div>
+    <div class="card p-5"><div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Times ≥ Goal</div><div class="stat-num violet-text mt-2" id="mock270">0</div></div>
+  </div>
+  <div class="card p-5 md:p-6">
+    <div class="font-display text-xl mb-4">MOCK TEST HISTORY</div>
+    <div style="height:300px" class="mb-6"><canvas id="mockDetailChart"></canvas></div>
+    <div class="overflow-x-auto">
+      <table>
+        <thead><tr><th>Date</th><th>Mock</th><th>Score</th><th>Status</th><th>Feeling</th><th></th></tr></thead>
+        <tbody id="mockTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPACED REVISION ============ -->
+<section id="tab-revision" class="tab-content">
+  <div class="mb-8">
+    <div class="pill" style="background:rgba(124,92,255,.12);color:var(--accent-3);border:1px solid rgba(124,92,255,.3)">▸ D+1 · D+3 · D+7 · D+14 · D+30</div>
+    <h2 class="font-display text-4xl md:text-6xl mt-3">SPACED REVISION LOG</h2>
+    <p class="text-gray-400 mt-3">Log a topic once — five revisions auto-scheduled. Every check auto-saves.</p>
+  </div>
+  <div class="card p-5 mb-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+      <input type="date" id="revLearnDate">
+      <select id="revSubject"></select>
+      <input type="text" id="revTopic" placeholder="Topic / concept learned">
+      <button class="btn btn-primary" onclick="addRevision()">💾 + Schedule Revisions</button>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
+    <div class="card p-4 text-center"><div class="text-xs text-gray-500 font-mono">D+1</div><div class="font-display text-2xl mt-1" id="revDue1">0</div></div>
+    <div class="card p-4 text-center"><div class="text-xs text-gray-500 font-mono">D+3</div><div class="font-display text-2xl mt-1" id="revDue3">0</div></div>
+    <div class="card p-4 text-center"><div class="text-xs text-gray-500 font-mono">D+7</div><div class="font-display text-2xl mt-1" id="revDue7">0</div></div>
+    <div class="card p-4 text-center"><div class="text-xs text-gray-500 font-mono">D+14</div><div class="font-display text-2xl mt-1" id="revDue14">0</div></div>
+    <div class="card p-4 text-center"><div class="text-xs text-gray-500 font-mono">D+30</div><div class="font-display text-2xl mt-1" id="revDue30">0</div></div>
+  </div>
+  <div class="card p-5 md:p-6">
+    <div class="font-display text-xl mb-4">REVISION QUEUE</div>
+    <div class="overflow-x-auto">
+      <table>
+        <thead><tr><th>Learned On</th><th>Subject</th><th>Topic</th><th>D+1</th><th>D+3</th><th>D+7</th><th>D+14</th><th>D+30</th><th></th></tr></thead>
+        <tbody id="revisionTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WEEKLY REVIEW ============ -->
+<section id="tab-review" class="tab-content">
+  <div class="mb-8">
+    <div class="pill" style="background:rgba(212,255,58,.1);color:var(--accent);border:1px solid rgba(212,255,58,.3)">▸ END-OF-WEEK</div>
+    <h2 class="font-display text-4xl md:text-6xl mt-3">WEEKLY PERFORMANCE REVIEW</h2>
+    <p class="text-gray-400 mt-3">Reflect, score your week, and commit next week to God.</p>
+  </div>
+  <div class="card p-5 mb-6">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+      <input type="week" id="reviewWeek">
+      <input type="number" id="reviewMcqs" placeholder="MCQs done" min="0">
+      <input type="number" id="reviewHours" placeholder="Study hours" min="0" step="0.5">
+      <input type="number" id="reviewMocks" placeholder="Mocks taken" min="0">
+      <button class="btn btn-primary" onclick="addReview()">💾 + Save Weekly Review</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+      <textarea id="reviewWins" rows="2" placeholder="What went well this week? Wins to thank God for..."></textarea>
+      <textarea id="reviewImprove" rows="2" placeholder="What needs improvement next week?"></textarea>
+    </div>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+    <div class="card p-5 md:p-6">
+      <div class="font-display text-xl mb-1">WEEKLY MCQ VOLUME</div>
+      <div class="text-xs text-gray-500 mb-4">total questions solved per week</div>
+      <div style="height:260px"><canvas id="reviewChart"></canvas></div>
+    </div>
+    <div class="card p-5 md:p-6">
+      <div class="font-display text-xl mb-1">WEEKLY STUDY HOURS</div>
+      <div class="text-xs text-gray-500 mb-4">hours logged per week vs target (72h)</div>
+      <div style="height:260px"><canvas id="hoursChart"></canvas></div>
+    </div>
+  </div>
+  <div class="card p-5 md:p-6">
+    <div class="font-display text-xl mb-4">WEEKLY JOURNAL</div>
+    <div class="space-y-3" id="reviewList"></div>
+  </div>
+</section>
+
+<!-- ============ FINAL 15 DAYS ============ -->
+<section id="tab-countdown" class="tab-content">
+  <div class="mb-8">
+    <div class="pill" style="background:rgba(255,77,46,.12);color:var(--accent-2);border:1px solid rgba(255,77,46,.3)">▸ FINAL SPRINT</div>
+    <h2 class="font-display text-4xl md:text-6xl mt-3">FINAL 15-DAY COUNTDOWN</h2>
+    <p class="text-gray-400 mt-3">High-yield rapid revision. Checks auto-save. Walk in calm and confidence before God.</p>
+  </div>
+  <div class="card p-5 md:p-7 mb-6 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-72 h-72 rounded-full opacity-15" style="background:radial-gradient(circle,var(--accent-2),transparent 70%);transform:translate(30%,-30%)"></div>
+    <div class="grid grid-cols-3 gap-4">
+      <div><div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Days Until Sprint</div><div class="countdown-digit mt-2" id="sprintCountdown">--</div></div>
+      <div><div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Sprint Days Complete</div><div class="stat-num mt-2 coral-text" id="sprintDone">0/15</div></div>
+      <div><div class="text-xs uppercase tracking-widest text-gray-500 font-mono">Sprint Progress</div><div class="progress-track mt-4"><div class="progress-fill coral" id="sprintBar" style="width:0%"></div></div></div>
+    </div>
+  </div>
+  <div class="space-y-3" id="countdownPlan"></div>
+</section>
+
+</main>
+
+<footer class="border-t border-[#1f1f1f] mt-12 py-8 text-center text-xs text-gray-500 font-mono">
+  <div>FMGE 2027 STUDY TRACKER · "Commit your work to the Lord" — Proverbs 16:3</div>
+  <div class="mt-2 text-gray-700">All data saved locally &amp; synced to Google Sheets daily · Export anytime to CSV</div>
+</footer>
+
+<div id="toast" class="toast">Saved ✓</div>
+
+<!-- TOPIC MODAL -->
+<div class="modal-bg" id="topicModal" onclick="if(event.target===this)closeTopicModal()">
+  <div class="card p-6 w-full max-w-2xl max-h-[80vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-4">
+      <div class="font-display text-2xl" id="topicModalTitle">Topics</div>
+      <button class="btn btn-ghost" onclick="closeTopicModal()">✕</button>
+    </div>
+    <div id="topicModalBody"></div>
+  </div>
+</div>
+
+<!-- GOOGLE SHEETS MODAL -->
+<div class="modal-bg" id="sheetsModal" onclick="if(event.target===this)closeSheetsModal()">
+  <div class="card p-6 w-full max-w-xl max-h-[85vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-4">
+      <div class="font-display text-2xl">GOOGLE SHEETS SYNC</div>
+      <button class="btn btn-ghost" onclick="closeSheetsModal()">✕</button>
+    </div>
+    <div class="pill mb-4" style="background:rgba(212,255,58,.12);color:var(--accent);border:1px solid rgba(212,255,58,.3)">AUTO-SAVE DAILY</div>
+    <p class="text-sm text-gray-400 mb-4">Paste your Google Apps Script Web App URL. Every study session, mock, revision and daily summary is auto-posted to your sheet — including a once-a-day full sync.</p>
+    <label class="text-xs uppercase tracking-widest text-gray-500 font-mono block mb-1">Apps Script Web App URL</label>
+    <input type="text" id="sheetsUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full mb-3">
+    <div class="flex gap-3 flex-wrap">
+      <button class="btn btn-primary" onclick="saveSheetsUrl()">💾 Save &amp; Enable Sync</button>
+      <button class="btn btn-ghost" onclick="syncNow()">⇧ Sync Now</button>
+      <button class="btn btn-ghost coral-text" onclick="clearSheetsUrl()">Remove</button>
+    </div>
+    <hr class="border-[#222] my-5">
+    <div class="text-xs uppercase tracking-widest text-gray-500 font-mono mb-2">Setup (2 minutes)</div>
+    <ol class="text-xs text-gray-400 space-y-1 list-decimal pl-4">
+      <li>Create a Google Sheet → Extensions → Apps Script</li>
+      <li>Paste a <span class="font-mono">doPost(e)</span> handler that appends JSON rows</li>
+      <li>Deploy → Web app → "Anyone" access → copy URL</li>
+    </ol>
+    <pre class="text-[10px] font-mono bg-[#0f0f0f] border border-[#222] rounded-xl p-3 mt-3 overflow-x-auto text-gray-300">function doPost(e){
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName('FMGE2027') || ss.insertSheet('FMGE2027');
+  sh.appendRow([new Date().toISOString(), e.postData.contents]);
+  return ContentService.createTextOutput('ok');
+}</pre>
+  </div>
+</div>
+
+<script>
+/* ============ STATE & PERSISTENCE ============ */
+const STORAGE_KEY = 'fmge2027_tracker_v2';
+
+function addDays(dateStr, days){ const d = new Date(dateStr + 'T00:00:00'); d.setDate(d.getDate() + days); return d.toISOString().split('T')[0]; }
+function todayStr(){ return new Date().toISOString().split('T')[0]; }
+
+function defaultWeekdaySchedule(){ return [
+ {time:'05:00', label:'Wake up + Personal prayer + Bible reading', type:'faith', hrs:0.5},
+ {time:'05:30', label:'Light exercise + shower', type:'break', hrs:0.5},
+ {time:'06:00', label:'Study Block 1 — Theory (highest-focus subject)', type:'study', hrs:2},
+ {time:'08:00', label:'Breakfast + family', type:'meal', hrs:0.5},
+ {time:'08:30', label:'Study Block 2 — MCQs / PYQs', type:'study', hrs:2},
+ {time:'10:30', label:'Short break + walk', type:'break', hrs:0.25},
+ {time:'10:45', label:'Study Block 3 — Subject practice', type:'study', hrs:2},
+ {time:'12:45', label:'Lunch + rest', type:'meal', hrs:0.75},
+ {time:'13:30', label:'Study Block 4 — Weak topic deep-dive', type:'study', hrs:2},
+ {time:'15:30', label:'Short break + prayer', type:'break', hrs:0.25},
+ {time:'15:45', label:'Study Block 5 — Spaced revision (D+1/D+3 due)', type:'study', hrs:1.5},
+ {time:'17:15', label:'Snack + walk', type:'break', hrs:0.25},
+ {time:'17:30', label:'Study Block 6 — Mixed MCQs / notes review', type:'study', hrs:2},
+ {time:'19:30', label:'Dinner + family', type:'meal', hrs:0.75},
+ {time:'20:15', label:'Light revision + day recap', type:'study', hrs:1.5},
+ {time:'21:45', label:'Evening prayer + journal', type:'faith', hrs:0.25},
+ {time:'22:00', label:'Wind down — no screens', type:'break', hrs:0.5},
+ {time:'22:30', label:'Sleep', type:'sleep', hrs:6.5}];}
+
+function defaultSundaySchedule(){ return [
+ {time:'05:30', label:'Wake up + prayer', type:'faith', hrs:0.5},
+ {time:'06:00', label:'Light revision of key formulas / diagrams', type:'study', hrs:1},
+ {time:'07:30', label:'Breakfast', type:'meal', hrs:0.5},
+ {time:'08:30', label:'Church service', type:'faith', hrs:2},
+ {time:'10:30', label:'Family time + lunch', type:'meal', hrs:1.5},
+ {time:'12:00', label:'Spaced revision (pending items)', type:'study', hrs:1.5},
+ {time:'13:30', label:'Rest / nap', type:'break', hrs:1},
+ {time:'14:30', label:'Light MCQ practice (100 only)', type:'study', hrs:1.5},
+ {time:'16:00', label:'Walk + reflection', type:'break', hrs:0.5},
+ {time:'16:30', label:'Review weak topics (read-only)', type:'study', hrs:1.5},
+ {time:'18:00', label:'Dinner', type:'meal', hrs:0.75},
+ {time:'19:00', label:'Week planning + prayer for next week', type:'faith', hrs:1},
+ {time:'20:00', label:'Family / worship', type:'break', hrs:1.5},
+ {time:'21:30', label:'Evening prayer + sleep early', type:'faith', hrs:0.5}];}
+
+function buildDefaultWeeks(){
+ const themes = [
+ {focus:'Foundation Reset — Anatomy, Physiology, Biochemistry', subjects:'Anatomy, Physiology, Biochemistry', mcq:1400, mocks:1, notes:'Rebuild core concepts. Focus on high-yield diagrams and metabolic pathways.'},
+ {focus:'Pathology + Pharmacology Intensive', subjects:'Pathology, Pharmacology', mcq:1500, mocks:2, notes:'Robbins + Kaplan. Master mechanisms of action and adverse effects.'},
+ {focus:'Microbiology + Forensic + Ophthal/ENT', subjects:'Microbiology, Forensic, Ophthalmology, ENT', mcq:1300, mocks:2, notes:'Image-based learning. Rapid revision cycles for short subjects.'},
+ {focus:'Internal Medicine Block I', subjects:'Medicine (Cardiology, Respiratory, GI)', mcq:1600, mocks:2, notes:'Harrison-based PYQs. Master ECGs, ABG, chest X-rays.'},
+ {focus:'Surgery + OBG Deep Dive', subjects:'Surgery, OBG', mcq:1500, mocks:3, notes:'Bailey + Dutta. Clinical scenarios and operative steps.'},
+ {focus:'Paediatrics + Community + Short Subjects', subjects:'Paeds, Community Medicine, Pharmacology revision', mcq:1400, mocks:3, notes:'Ghai + Park. Biostatistics drills. Immunization schedules.'},
+ {focus:'Integrated Revision + Mock Marathon', subjects:'All subjects — mixed revision', mcq:2000, mocks:4, notes:'Full-length mocks every alternate day. Spaced revision D+1, D+3, D+7 due.'},
+ {focus:'Final Consolidation + Weak Topic Mastery', subjects:'Weak topics across all subjects', mcq:1800, mocks:4, notes:'Last full week. Target every weak topic flagged. Prayer and faith focus.'}];
+ return themes.map((t, i) => ({ id:'w' + (i + 1), num:i + 1, startDate:addDays('2026-12-07', i * 7), endDate:addDays('2026-12-07', i * 7 + 6), ...t, completed:false }));
+}
+
+const defaultData = {
+ user: null,
+ daily: [],
+ subjects: [
+ {id:'s1', name:'Anatomy', priority:'high', targetMcq:1500, topicsDone:0, topicsTotal:40, weakTopics:'Neuroanatomy, Brachial plexus', lastRevised:''},
+ {id:'s2', name:'Physiology', priority:'high', targetMcq:1200, topicsDone:0, topicsTotal:35, weakTopics:'Cardiac electrophysiology', lastRevised:''},
+ {id:'s3', name:'Biochemistry', priority:'high', targetMcq:1000, topicsDone:0, topicsTotal:30, weakTopics:'Metabolic pathways, Enzymes', lastRevised:''},
+ {id:'s4', name:'Pathology', priority:'high', targetMcq:1500, topicsDone:0, topicsTotal:45, weakTopics:'Neoplasia, Inflammation', lastRevised:''},
+ {id:'s5', name:'Pharmacology', priority:'high', targetMcq:1500, topicsDone:0, topicsTotal:40, weakTopics:'ANS, CVS drugs', lastRevised:''},
+ {id:'s6', name:'Microbiology', priority:'medium', targetMcq:900, topicsDone:0, topicsTotal:30, weakTopics:'Virology, Parasitology', lastRevised:''},
+ {id:'s7', name:'Medicine', priority:'high', targetMcq:1800, topicsDone:0, topicsTotal:50, weakTopics:'Endocrinology, Nephrology', lastRevised:''},
+ {id:'s8', name:'Surgery', priority:'high', targetMcq:1200, topicsDone:0, topicsTotal:40, weakTopics:'GI surgery, Trauma', lastRevised:''},
+ {id:'s9', name:'OBG', priority:'high', targetMcq:1200, topicsDone:0, topicsTotal:35, weakTopics:'Labour, Menstrual disorders', lastRevised:''},
+ {id:'s10', name:'Paediatrics', priority:'medium', targetMcq:800, topicsDone:0, topicsTotal:28, weakTopics:'Neonatology, Immunization', lastRevised:''},
+ {id:'s11', name:'Community Medicine', priority:'high', targetMcq:1200, topicsDone:0, topicsTotal:35, weakTopics:'Biostatistics, Epidemiology', lastRevised:''},
+ {id:'s12', name:'ENT', priority:'medium', targetMcq:500, topicsDone:0, topicsTotal:20, weakTopics:'Otology', lastRevised:''},
+ {id:'s13', name:'Ophthalmology', priority:'medium', targetMcq:600, topicsDone:0, topicsTotal:22, weakTopics:'Glaucoma, Retina', lastRevised:''},
+ {id:'s14', name:'Forensic Medicine', priority:'low', targetMcq:400, topicsDone:0, topicsTotal:18, weakTopics:'Thanatology', lastRevised:''}],
+ mocks: [], revisions: [], reviews: [], prayers: [],
+ weeks: buildDefaultWeeks(),
+ mcqTargetDaily: 200,
+ examDate: '2027-02-15',
+ goalScore: 270,
+ sheetsUrl: '',
+ lastSheetsSync: '',
+ schedules: { weekday: defaultWeekdaySchedule(), sunday: defaultSundaySchedule() },
+ schedDone: {} /* key: "YYYY-MM-DD:mode:idx" -> true */
+};
+
+function loadState(){
+ try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    const merged = { ...JSON.parse(JSON.stringify(defaultData)), ...parsed };
+    merged.schedules = { weekday: parsed.schedules?.weekday || defaultWeekdaySchedule(), sunday: parsed.schedules?.sunday || defaultSundaySchedule() };
+    return merged;
+  }
+ } catch(e){ console.warn('load failed', e); }
+ return JSON.parse(JSON.stringify(defaultData));
+}
+
+let state = loadState();
+let activeWeekForDetail = null;
+let charts = {};
+let schedMode = 'weekday';
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+
+function saveState(){
+ try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){ console.warn('save failed', e); }
+}
+
+function showToast(msg){
+ const t = document.getElementById('toast');
+ t.textContent = msg;
+ t.classList.add('show');
+ clearTimeout(t._timer);
+ t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ============ AUTH / LOGIN ============ */
+function initAuth(){
+ if (state.user && state.user.email) {
+  document.getElementById('loginScreen').classList.add('hide');
+  updateUserUI();
+ }
+}
+function openGoogleLogin(){ document.getElementById('googleLoginBox').style.display = 'block'; }
+function loginWithGoogle(){
+ const email = document.getElementById('googleEmailInput').value.trim();
+ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid Gmail address'); return; }
+ finishLogin(email, 'google');
+}
+function loginWithEmail(){
+ const email = document.getElementById('loginEmail').value.trim();
+ const pass = document.getElementById('loginPass').value;
+ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Enter a valid email'); return; }
+ if (pass.length < 4) { showToast('Password must be at least 4 characters'); return; }
+ finishLogin(email, 'email');
+}
+function loginAsGuest(){ finishLogin('guest@local.device', 'guest'); }
+function finishLogin(email, provider){
+ state.user = { email, provider, since: todayStr() };
+ saveState();
+ document.getElementById('loginScreen').classList.add('hide');
+ updateUserUI();
+ showToast('Welcome — mission locked in ✝');
+ scheduleSync('login');
+}
+function logout(){
+ if (!confirm('Sign out? Your saved data stays on this device.')) return;
+ state.user = null;
+ saveState();
+ document.getElementById('loginScreen').classList.remove('hide');
+}
+function updateUserUI(){
+ const av = document.getElementById('userAvatar');
+ if (state.user) {
+  av.textContent = state.user.email[0].toUpperCase();
+  av.title = state.user.email + ' (click to sign out)';
+ } else { av.textContent = '?'; }
+}
+
+/* ============ GOOGLE SHEETS SYNC ============ */
+function openSheetsModal(){ document.getElementById('sheetsUrlInput').value = state.sheetsUrl || ''; document.getElementById('sheetsModal').classList.add('show'); }
+function closeSheetsModal(){ document.getElementById('sheetsModal').classList.remove('show'); }
+function saveSheetsUrl(){
+ const url = document.getElementById('sheetsUrlInput').value.trim();
+ state.sheetsUrl = url;
+ saveState();
+ updateSyncDot();
+ closeSheetsModal();
+ showToast(url ? 'Sheets sync enabled ✓' : 'Sheets sync removed');
+ if (url) syncNow();
+}
+function clearSheetsUrl(){
+ document.getElementById('sheetsUrlInput').value = '';
+ state.sheetsUrl = '';
+ saveState();
+ updateSyncDot();
+ showToast('Sheets sync removed');
+}
+function updateSyncDot(){ document.getElementById('syncDot').classList.toggle('on', !!state.sheetsUrl); }
+function buildSyncPayload(){
+ const today = todayStr();
+ const todayEntries = state.daily.filter(d => d.date === today);
+ return {
+  app: 'FMGE2027-Tracker',
+  user: state.user ? state.user.email : 'guest',
+  syncedAt: new Date().toISOString(),
+  examDate: state.examDate,
+  goal: state.goalScore,
+  today,
+  todayTotals: {
+   hours: todayEntries.reduce((a,d)=>a+(+d.hours||0),0),
+   mcq: todayEntries.reduce((a,d)=>a+(+d.mcq||0),0),
+   correct: todayEntries.reduce((a,d)=>a+(+d.correct||0),0)
+  },
+  totals: {
+   sessions: state.daily.length,
+   mcq: state.daily.reduce((a,d)=>a+(+d.mcq||0),0),
+   hours: state.daily.reduce((a,d)=>a+(+d.hours||0),0),
+   mocks: state.mocks.length,
+   weeksComplete: state.weeks.filter(w=>w.completed).length
+  },
+  dailyEntries: state.daily
+ };
+}
+function syncToSheets(reason){
+ if (!state.sheetsUrl) return;
+ try {
+  fetch(state.sheetsUrl, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(buildSyncPayload()) })
+   .then(() => { state.lastSheetsSync = new Date().toISOString(); saveState(); updateSyncDot(); showToast('Synced to Google Sheets ⇧'); })
+   .catch(() => showToast('Sheets sync failed — check URL'));
+ } catch(e){ console.warn('sync failed', e); }
+}
+function syncNow(){ syncToSheets('manual'); }
+let syncTimer = null;
+function scheduleSync(reason){
+ if (!state.sheetsUrl) return;
+ clearTimeout(syncTimer);
+ syncTimer = setTimeout(() => syncToSheets(reason || 'auto'), 1500);
+}
+function dailyAutoSync(){
+ const today = todayStr();
+ if (state.sheetsUrl && state.lastSheetsSync && state.lastSheetsSync.slice(0,10) !== today) {
+  syncToSheets('daily-auto');
+ }
+}
+
+/* ============ INDIAN HOLIDAYS ============ */
+const holidays = {
+ '2026-01-01':'New Year', '2026-01-14':'Makar Sankranti / Pongal', '2026-01-26':'Republic Day',
+ '2026-03-04':'Holi', '2026-03-21':'Eid al-Fitr (approx.)', '2026-04-03':'Good Friday', '2026-04-14':'Ambedkar Jayanti',
+ '2026-05-01':'May Day', '2026-08-15':'Independence Day', '2026-08-28':'Raksha Bandhan',
+ '2026-09-14':'Ganesh Chaturthi (approx.)', '2026-10-02':'Gandhi Jayanti', '2026-10-20':'Dussehra (approx.)',
+ '2026-11-08':'Diwali (approx.)', '2026-11-09':'Govardhan / Diwali Padva', '2026-11-24':'Guru Nanak Jayanti',
+ '2026-12-25':'Christmas',
+ '2027-01-01':'New Year', '2027-01-14':'Makar Sankranti / Pongal', '2027-01-26':'Republic Day',
+ '2027-03-11':'Holi (approx.)', '2027-03-21':'Eid al-Fitr (approx.)', '2027-03-26':'Good Friday', '2027-04-14':'Ambedkar Jayanti',
+ '2027-05-01':'May Day', '2027-07-16':'Eid al-Adha (approx.)', '2027-08-15':'Independence Day',
+ '2027-08-25':'Raksha Bandhan (approx.)', '2027-09-04':'Ganesh Chaturthi (approx.)', '2027-10-02':'Gandhi Jayanti',
+ '2027-10-10':'Dussehra (approx.)', '2027-10-29':'Diwali (approx.)', '2027-11-04':'Guru Nanak Jayanti (approx.)',
+ '2027-12-25':'Christmas'
+};
+
+function shiftMonth(d){ calMonth += d; if (calMonth > 11) { calMonth = 0; calYear++; } if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); }
+function goToToday(){ const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); renderCalendar(); }
+
+function renderCalendar(){
+ const today = todayStr();
+ document.getElementById('calTitle').textContent = new Date(calYear, calMonth, 1).toLocaleDateString('en-US', {month:'long', year:'numeric'});
+ const first = new Date(calYear, calMonth, 1).getDay();
+ const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+ let html = '';
+ for (let i = 0; i < first; i++) html += '<div></div>';
+ for (let d = 1; d <= daysInMonth; d++) {
+  const ds = calYear + '-' + String(calMonth + 1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+  const isToday = ds === today;
+  const hol = holidays[ds];
+  html += `<div class="cal-cell ${isToday ? 'today' : ''} ${hol ? 'holiday' : ''}" ${hol ? 'title="' + hol + '"' : ''}>${d}${hol ? '<span class="hdot"></span>' : ''}</div>`;
+ }
+ document.getElementById('calGrid').innerHTML = html;
+ const upcoming = Object.entries(holidays).filter(([ds]) => ds >= today && ds <= addDays(today, 45))
+  .slice(0, 5)
+  .map(([ds, name]) => `<div class="flex items-center justify-between py-1.5 px-3 rounded-lg bg-[#0f0f0f] border border-[#222] mb-1.5"><span class="text-xs"><span class="coral-text font-mono mr-2">${ds}</span>${name}</span><span class="text-[10px] text-gray-500 font-mono">${new Date(ds + 'T00:00:00').toLocaleDateString('en-US',{weekday:'short'})}</span></div>`).join('');
+ document.getElementById('holidayList').innerHTML = upcoming ? '<div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono mb-2">Upcoming holidays / festivals</div>' + upcoming : '';
+}
+
+/* ============ 12-HOUR TIME HELPERS ============ */
+function fmt12(t){
+ if (!t || !t.includes(':')) return t;
+ let [h, m] = t.split(':').map(Number);
+ const suffix = h >= 12 ? 'PM' : 'AM';
+ h = h % 12; if (h === 0) h = 12;
+ return h + ':' + String(m).padStart(2, '0') + ' ' + suffix;
+}
+
+/* ============ VERSES & AFFIRMATIONS ============ */
+const verses = [
+ {v:"I can do all things through Christ who strengthens me.", r:"Philippians 4:13"},
+ {v:"Commit your work to the Lord, and your plans will be established.", r:"Proverbs 16:3"},
+ {v:"For God has not given us a spirit of fear, but of power and of love and of a sound mind.", r:"2 Timothy 1:7"},
+ {v:"Trust in the Lord with all your heart, and lean not on your own understanding.", r:"Proverbs 3:5"},
+ {v:"I will instruct you and teach you in the way you should go.", r:"Psalm 32:8"},
+ {v:"She shall give to thy head an ornament of grace: a crown of glory shall she deliver to thee.", r:"Proverbs 4:9"},
+ {v:"The fear of the Lord is the beginning of knowledge.", r:"Proverbs 1:7"},
+ {v:"Whatever your hand finds to do, do it with all your might.", r:"Ecclesiastes 9:10"},
+ {v:"Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.", r:"Joshua 1:9"},
+ {v:"Delight yourself in the Lord, and He will give you the desires of your heart.", r:"Psalm 37:4"}];
+const affirmations = [
+ "I study with excellence, for the Lord deserves my best.",
+ "God has given me a sound mind. I will study with clarity and remember everything I learn.",
+ "Every MCQ I solve brings me closer to my goal. I am equipped and called.",
+ "I am disciplined, focused, and led by the Holy Spirit in my preparation.",
+ "My mind is sharp. My memory is strong. I am fearfully and wonderfully made.",
+ "I do not fear the exam — I am prepared, prayed-up, and at peace.",
+ "Hard work plus faith equals results. I will not give up.",
+ "Today I am one step closer to becoming the doctor God designed me to be.",
+ "I refuse distraction. My mission is holy and my time is precious.",
+ "The Lord crowns my effort with success. I trust the process."];
+const prayerReminders = [
+ "Begin and end the day with prayer. Commit each study session to God — clarity, memory, and focus are gifts from Him.",
+ "Pray before opening your books: 'Lord, open my mind to understand and my heart to remember.'",
+ "Sunday: attend church, rest in God's presence, light revision of verses and key facts only.",
+ "When anxiety comes, breathe and pray: 'Peace I leave with you; my peace I give you.' — John 14:27",
+ "Keep a gratitude journal. Thank God for one thing He taught you each day."];
+const typeColors = { study:'#d4ff3a', faith:'#7c5cff', meal:'#ffb020', break:'#888888', sleep:'#444444' };
+
+/* ============ TABS ============ */
+document.querySelectorAll('.nav-item').forEach(el => {
+ el.addEventListener('click', () => {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + el.dataset.tab).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  renderTab(el.dataset.tab);
+ });
+});
+function renderTab(tab){
+ ({dashboard:renderDashboard, daily:renderDaily, schedule:renderSchedule, plan:renderWeeks, subjects:renderSubjects, mcq:renderMcq, mocks:renderMocks, revision:renderRevisions, review:renderReview, countdown:renderCountdown, faith:renderFaith}[tab] || (()=>{}))();
+}
+
+/* ============ MISSION SETTINGS (exam date + goal) ============ */
+function setExamDate(val){
+ if (!val) return;
+ state.examDate = val;
+ saveState();
+ renderDashboard();
+ scheduleSync('examDate');
+ showToast('Exam date saved ✓ — persists until next edit');
+}
+function setGoal(val){
+ const g = Math.min(300, Math.max(100, +val || 270));
+ state.goalScore = g;
+ saveState();
+ renderDashboard();
+ scheduleSync('goal');
+ showToast('Goal saved ✓ — ' + g + '/300');
+}
+function saveMissionSettings(){
+ setExamDate(document.getElementById('examDateInput').value || state.examDate);
+ setGoal(document.getElementById('goalInput').value);
+ showToast('Mission settings saved ✓');
+}
+
+/* ============ DASHBOARD ============ */
+function renderDashboard(){
+ const today = todayStr();
+ const exam = state.examDate || '2027-02-15';
+ const days = Math.max(0, Math.ceil((new Date(exam) - new Date(today)) / (1000*60*60*24)));
+ document.getElementById('bigCountdown').textContent = days;
+ document.getElementById('daysRemaining').textContent = days;
+ document.getElementById('examDateText').textContent = 'Exam date: ' + (state.examDate || 'TBD');
+ document.getElementById('examDateInput').value = state.examDate || '';
+ document.getElementById('goalInput').value = state.goalScore;
+ document.getElementById('goalHeadline').textContent = state.goalScore + '+';
+ document.getElementById('goalDisplay').textContent = state.goalScore + '+/300';
+ const todayDateObj = new Date();
+ const fullDateStr = todayDateObj.toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+ document.getElementById('todayDate').textContent = todayDateObj.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+ document.getElementById('dashTodayFull').textContent = fullDateStr;
+ document.getElementById('todayHeaderBig').textContent = fullDateStr;
+
+ const start = new Date('2026-12-07');
+ const sinceStart = Math.max(0, Math.floor((new Date(today) - start) / (1000*60*60*24)));
+ const currentWeek = Math.min(8, Math.floor(sinceStart / 7) + 1);
+ document.getElementById('currentWeek').textContent = 'Week ' + currentWeek + ' / 8';
+
+ const totalTopics = state.subjects.reduce((a,s)=>a+(+s.topicsTotal||0), 0);
+ const doneTopics = state.subjects.reduce((a,s)=>a+(+s.topicsDone||0), 0);
+ const subjPct = totalTopics ? Math.round((doneTopics/totalTopics)*100) : 0;
+ const weeksDone = state.weeks.filter(w=>w.completed).length;
+ const weekPct = Math.round((weeksDone/8)*100);
+ const overall = Math.round((subjPct + weekPct)/2);
+ document.getElementById('overallProgress').textContent = overall + '%';
+ document.getElementById('overallBar').style.width = overall + '%';
+ document.getElementById('subjectsDone').textContent = state.subjects.filter(s=>+s.topicsDone >= +s.topicsTotal && s.topicsTotal > 0).length + ' / ' + state.subjects.length;
+ const totalMcq = state.daily.reduce((a,d)=>a+(+d.mcq||0), 0);
+ document.getElementById('totalMcqsDone').textContent = totalMcq.toLocaleString();
+ const totalCorrect = state.daily.reduce((a,d)=>a+(+d.correct||0), 0);
+ const acc = totalMcq ? Math.round((totalCorrect/totalMcq)*100) : 0;
+ document.getElementById('avgAccuracy').textContent = acc + '%';
+ document.getElementById('avgAccuracySub').textContent = totalCorrect + ' correct of ' + totalMcq;
+ const mockScores = state.mocks.map(m=>+m.score);
+ const mockAvg = mockScores.length ? Math.round(mockScores.reduce((a,b)=>a+b,0)/mockScores.length) : 0;
+ document.getElementById('mockAvg').textContent = mockAvg;
+ document.getElementById('mockAvgSub').textContent = '/ 300 · ' + mockScores.length + ' tests';
+ const hours = state.daily.reduce((a,d)=>a+(+d.hours||0), 0);
+ document.getElementById('studyHours').textContent = Math.round(hours) + 'h';
+ document.getElementById('studyHoursSub').textContent = hours >= 72 ? 'above weekly target pace' : 'building momentum';
+
+ let revDue = 0;
+ state.revisions.forEach(r => { ['d1','d3','d7','d14','d30'].forEach(k => { if (!r[k+'_done'] && r[k+'_date'] && r[k+'_date'] <= today) revDue++; }); });
+ document.getElementById('revisionsDue').textContent = revDue;
+
+ /* Today's progress */
+ const mode = new Date().getDay() === 0 ? 'sunday' : 'weekday';
+ const sched = state.schedules[mode] || [];
+ const schedTotal = sched.length;
+ const schedDoneCount = sched.filter((s,i)=>state.schedDone[today + ':' + mode + ':' + i]).length;
+ const todayEntries = state.daily.filter(d => d.date === today);
+ const todayHours = todayEntries.reduce((a,d)=>a+(+d.hours||0), 0);
+ const todayMcq = todayEntries.reduce((a,d)=>a+(+d.mcq||0), 0);
+ const todayCorrect = todayEntries.reduce((a,d)=>a+(+d.correct||0), 0);
+ const todayAcc = todayMcq ? Math.round((todayCorrect/todayMcq)*100) : 0;
+ document.getElementById('todaySchedDone').textContent = schedDoneCount + ' / ' + schedTotal;
+ document.getElementById('todayHours').textContent = todayHours + 'h';
+ document.getElementById('todayMcq').textContent = todayMcq;
+ document.getElementById('todayAcc').textContent = todayAcc + '%';
+ document.getElementById('todayGoalMcq').textContent = state.mcqTargetDaily + ' MCQ';
+ const todayPct = Math.min(100, Math.round(((schedDoneCount / Math.max(1,schedTotal)) * 50) + (Math.min(1, todayMcq / Math.max(1,state.mcqTargetDaily)) * 50)));
+ document.getElementById('todayPct').textContent = todayPct + '%';
+ document.getElementById('todayBar').style.width = todayPct + '%';
+
+ renderCalendar();
+ renderPrevDays();
+ renderSubjectChart();
+ renderMockChart();
+ renderWeeklyMcqChart();
+ renderPriorities();
+}
+
+function renderPrevDays(){
+ const today = todayStr();
+ const byDate = {};
+ state.daily.forEach(d => { if (d.date < today) { byDate[d.date] = byDate[d.date] || {hours:0, mcq:0, correct:0, sessions:0, subjects:new Set()}; const b = byDate[d.date]; b.hours += +d.hours||0; b.mcq += +d.mcq||0; b.correct += +d.correct||0; b.sessions++; if (d.subject) b.subjects.add(d.subject); } });
+ const dates = Object.keys(byDate).sort().reverse().slice(0, 5);
+ const list = document.getElementById('prevDaysList');
+ if (!dates.length) { list.innerHTML = '<div class="text-center text-gray-500 py-6 text-sm">No previous-day records yet. Today is day one — make it count. ✝</div>'; return; }
+ list.innerHTML = dates.map(ds => {
+  const b = byDate[ds];
+  const dayAcc = b.mcq ? Math.round((b.correct/b.mcq)*100) : 0;
+  const dayName = new Date(ds + 'T00:00:00').toLocaleDateString('en-US', {weekday:'long'});
+  return `<div class="p-4 rounded-xl bg-[#0f0f0f] border border-[#222]">
+   <div class="flex items-center justify-between flex-wrap gap-2">
+    <div><span class="font-bold text-sm">${dayName}</span> <span class="text-xs text-gray-500 font-mono ml-2">${ds}</span></div>
+    <div class="flex gap-2 text-xs flex-wrap">
+     <span class="pill badge-strong">${b.mcq} MCQ</span>
+     <span class="pill badge-mid">${b.hours}h</span>
+     <span class="pill badge-weak">${dayAcc}% acc</span>
+     <span class="pill" style="background:#1a1a1a;color:#aaa;border:1px solid #2a2a2a">${[...b.subjects].join(', ') || '—'}</span>
+    </div>
+   </div></div>`;
+ }).join('');
+}
+
+function renderSubjectChart(){
+ const ctx = document.getElementById('subjectChart');
+ if (charts.subject) charts.subject.destroy();
+ charts.subject = new Chart(ctx, {
+  type:'bar',
+  data:{labels:state.subjects.map(s=>s.name.substring(0,8)), datasets:[{label:'% complete', data:state.subjects.map(s=>s.topicsTotal ? Math.round((s.topicsDone/s.topicsTotal)*100) : 0), backgroundColor:'#d4ff3a', borderRadius:6}]},
+  options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{ticks:{color:'#888', font:{size:9}}, grid:{display:false}}, y:{max:100, ticks:{color:'#888', callback:v=>v+'%'}, grid:{color:'#222'}}}}
+ });
+}
+function renderMockChart(){
+ const ctx = document.getElementById('mockChart');
+ if (charts.mock) charts.mock.destroy();
+ charts.mock = new Chart(ctx, {
+  type:'line',
+  data:{labels:state.mocks.map((m,i)=>'M'+(i+1)), datasets:[
+   {label:'Score', data:state.mocks.map(m=>+m.score), borderColor:'#ff4d2e', backgroundColor:'rgba(255,77,46,.15)', tension:.3, fill:true, pointBackgroundColor:'#ff4d2e', pointRadius:5},
+   {label:'Goal '+state.goalScore, data:state.mocks.map(()=>state.goalScore), borderColor:'#d4ff3a', borderDash:[6,6], pointRadius:0, borderWidth:2}
+  ]},
+  options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{labels:{color:'#ccc'}}}, scales:{x:{ticks:{color:'#888'}, grid:{display:false}}, y:{min:0, max:300, ticks:{color:'#888'}, grid:{color:'#222'}}}}
+ });
+}
+function renderWeeklyMcqChart(){
+ const ctx = document.getElementById('weeklyMcqChart');
+ if (charts.weeklyMcq) charts.weeklyMcq.destroy();
+ const days = [];
+ for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d.toISOString().split('T')[0]); }
+ charts.weeklyMcq = new Chart(ctx, {
+  type:'bar',
+  data:{labels:days.map(d=>d.slice(5)), datasets:[
+   {label:'Correct', data:days.map(d=>state.daily.filter(x=>x.date===d).reduce((a,x)=>a+(+x.correct||0),0)), backgroundColor:'#d4ff3a', borderRadius:5, stack:'s'},
+   {label:'Wrong', data:days.map(d=>state.daily.filter(x=>x.date===d).reduce((a,x)=>a+(+x.incorrect||0),0)), backgroundColor:'#ff4d2e', borderRadius:5, stack:'s'}
+  ]},
+  options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{labels:{color:'#ccc'}}}, scales:{x:{ticks:{color:'#888'}, grid:{display:false}, stacked:true}, y:{ticks:{color:'#888'}, grid:{color:'#222'}, stacked:true}}}
+ });
+}
+function renderPriorities(){
+ const order = {high:0, medium:1, low:2};
+ const sorted = [...state.subjects].sort((a,b)=>{
+  if (order[a.priority] !== order[b.priority]) return order[a.priority] - order[b.priority];
+  const pctA = a.topicsTotal ? a.topicsDone/a.topicsTotal : 0;
+  const pctB = b.topicsTotal ? b.topicsDone/b.topicsTotal : 0;
+  return pctA - pctB;
+ }).slice(0, 5);
+ document.getElementById('priorityList').innerHTML = sorted.map(s => {
+  const pct = s.topicsTotal ? Math.round((s.topicsDone/s.topicsTotal)*100) : 0;
+  const badge = s.priority === 'high' ? 'badge-weak' : s.priority === 'medium' ? 'badge-mid' : 'badge-strong';
+  const bar = s.priority === 'high' ? 'coral' : s.priority === 'medium' ? '' : 'violet';
+  return `<div class="p-3 rounded-xl bg-[#0f0f0f] border border-[#222]">
+   <div class="flex items-center justify-between"><div class="font-bold text-sm">${s.name}</div><span class="pill ${badge}">${s.priority}</span></div>
+   <div class="progress-track mt-2"><div class="progress-fill ${bar}" style="width:${pct}%"></div></div>
+   <div class="text-[10px] text-gray-500 mt-1 font-mono">${s.topicsDone}/${s.topicsTotal} topics · ${pct}%</div>
+  </div>`;
+ }).join('');
+}
+
+/* ============ DAILY TRACKER ============ */
+function renderDaily(){
+ populateSubjectSelect('dailySubject');
+ document.getElementById('dailyDate').value = todayStr();
+ document.getElementById('dailyTodayDate').textContent = new Date().toLocaleDateString('en-US', {weekday:'long', day:'numeric', month:'long'});
+ const tbody = document.getElementById('dailyTableBody');
+ if (!state.daily.length) {
+  tbody.innerHTML = '';
+  document.getElementById('dailyEmpty').classList.remove('hidden');
+ } else {
+  document.getElementById('dailyEmpty').classList.add('hidden');
+  tbody.innerHTML = state.daily.slice().reverse().map((d,i)=>{
+   const idx = state.daily.length - 1 - i;
+   const acc = d.mcq ? Math.round((d.correct/d.mcq)*100) : 0;
+   const badge = acc >= 80 ? 'badge-strong' : acc >= 60 ? 'badge-mid' : 'badge-weak';
+   return `<tr class="row-edit">
+    <td class="font-mono text-xs">${d.date}</td>
+    <td class="font-bold">${d.subject}</td>
+    <td>${d.topic || '—'}</td>
+    <td>${d.hours||0}h</td>
+    <td>${d.mcq||0}</td>
+    <td class="accent-text font-bold">${d.correct||0}</td>
+    <td class="coral-text">${d.incorrect||0}</td>
+    <td><span class="pill ${badge}">${acc}%</span></td>
+    <td><button class="text-gray-500 hover:text-red-400" onclick="deleteDaily(${idx})">✕</button></td>
+   </tr>`;
+  }).join('');
+ }
+ document.getElementById('totalEntries').textContent = state.daily.length;
+ const today = todayStr();
+ const todayEntries = state.daily.filter(d=>d.date===today);
+ const tMcq = todayEntries.reduce((a,d)=>a+(+d.mcq||0), 0);
+ const tCorr = todayEntries.reduce((a,d)=>a+(+d.correct||0), 0);
+ document.getElementById('todayAccuracy').textContent = (tMcq ? Math.round((tCorr/tMcq)*100) : 0) + '%';
+}
+function addDailyEntry(){
+ const entry = {
+  date: document.getElementById('dailyDate').value,
+  subject: document.getElementById('dailySubject').value,
+  topic: document.getElementById('dailyTopic').value,
+  hours: +document.getElementById('dailyHours').value || 0,
+  mcq: +document.getElementById('dailyMcq').value || 0,
+  correct: +document.getElementById('dailyCorrect').value || 0,
+  incorrect: +document.getElementById('dailyIncorrect').value || 0,
+  notes: document.getElementById('dailyNotes').value
+ };
+ if (!entry.date || !entry.subject) { showToast('Add date + subject'); return; }
+ if (entry.mcq && (entry.correct + entry.incorrect) > entry.mcq) { showToast('Correct + wrong exceeds total MCQs'); return; }
+ state.daily.push(entry);
+ saveState();
+ showToast('Session logged & saved ✓');
+ ['dailyTopic','dailyHours','dailyMcq','dailyCorrect','dailyIncorrect','dailyNotes'].forEach(id => document.getElementById(id).value = '');
+ renderDaily();
+ scheduleSync('dailyEntry');
+}
+function deleteDaily(idx){ state.daily.splice(idx,1); saveState(); renderDaily(); scheduleSync('delete'); showToast('Removed'); }
+
+/* ============ SCHEDULE (editable, 12h, auto-save checks) ============ */
+let editingRowIdx = -1;
+
+function currentScheduleMode(){ return new Date().getDay() === 0 ? 'sunday' : 'weekday'; }
+
+function renderSchedule(){
+ schedMode = currentScheduleMode();
+ setScheduleMode(schedMode);
+ const affIdx = new Date().getDate() % affirmations.length;
+ document.getElementById('dailyAffirm').textContent = '"' + affirmations[affIdx] + '"';
+ const pIdx = new Date().getDay() % prayerReminders.length;
+ document.getElementById('prayerReminder').textContent = prayerReminders[pIdx];
+}
+
+function setScheduleMode(mode){
+ schedMode = mode;
+ editingRowIdx = -1;
+ document.getElementById('schedWeekdayBtn').className = 'btn ' + (mode === 'weekday' ? 'btn-primary' : 'btn-ghost');
+ document.getElementById('schedSundayBtn').className = 'btn ' + (mode === 'sunday' ? 'btn-primary' : 'btn-ghost');
+ const sched = state.schedules[mode] || [];
+ document.getElementById('schedTitle').textContent = mode === 'weekday' ? 'WEEKDAY · 12-HOUR PLAN' : 'SUNDAY · LIGHT + CHURCH';
+ const studyHrs = sched.filter(s=>s.type==='study').reduce((a,s)=>a+(+s.hrs||0), 0);
+ document.getElementById('schedHours').textContent = studyHrs.toFixed(2).replace(/\.00$/,'') + ' study hrs';
+ const today = todayStr();
+ const doneToday = sched.filter((s,i)=>state.schedDone[today + ':' + mode + ':' + i]).length;
+ document.getElementById('schedTodayCount').textContent = doneToday + ' completed today (auto-saved)';
+ const list = document.getElementById('scheduleList');
+ list.innerHTML = sched.map((s,i)=>{
+  const color = typeColors[s.type] || '#888';
+  const done = state.schedDone[today + ':' + mode + ':' + i];
+  if (editingRowIdx === i) {
+   return `<div class="schedule-row editing" style="grid-template-columns:110px 1fr auto">
+    <input type="time" value="${s.time}" id="editTime${i}" style="padding:6px 8px;font-size:12px">
+    <input type="text" value="${(s.label||'').replace(/"/g,'&quot;')}" id="editLabel${i}" style="padding:6px 8px;font-size:12px">
+    <button class="btn btn-primary" style="padding:6px 12px;font-size:11px" onclick="saveScheduleRow(${i})">💾 Save</button>
+   </div>`;
+  }
+  return `<div class="schedule-row ${done ? 'done' : ''}">
+   <div>
+    <div class="font-mono text-sm font-bold" style="color:${color}">${fmt12(s.time)}</div>
+    <div class="text-[9px] text-gray-600 font-mono">${s.time}</div>
+   </div>
+   <div class="sched-label text-sm">${s.label}</div>
+   <button class="text-gray-500 hover:text-white text-sm px-2" title="Edit timing / label" onclick="editScheduleRow(${i})">✎</button>
+   <div class="checkbox ${done ? 'checked' : ''}" onclick="toggleSchedRow('${mode}',${i})" title="Mark done — auto-saves & counts to today's dashboard"></div>
+  </div>`;
+ }).join('');
+}
+
+function editScheduleRow(i){ editingRowIdx = i; setScheduleMode(schedMode); }
+function saveScheduleRow(i){
+ const s = state.schedules[schedMode][i];
+ const newTime = document.getElementById('editTime' + i).value;
+ const newLabel = document.getElementById('editLabel' + i).value;
+ if (newTime) s.time = newTime;
+ if (newLabel.trim()) s.label = newLabel.trim();
+ editingRowIdx = -1;
+ saveState();
+ setScheduleMode(schedMode);
+ scheduleSync('schedule');
+ showToast('Schedule row saved ✓ (' + fmt12(s.time) + ')');
+}
+function addScheduleRow(){
+ state.schedules[schedMode].push({time:'12:00', label:'New study block', type:'study', hrs:1});
+ saveState();
+ setScheduleMode(schedMode);
+ showToast('Row added — tap ✎ to edit');
+}
+function resetScheduleToDefault(){
+ if (!confirm('Reset ' + schedMode + ' schedule to default plan?')) return;
+ state.schedules[schedMode] = schedMode === 'weekday' ? defaultWeekdaySchedule() : defaultSundaySchedule();
+ saveState();
+ setScheduleMode(schedMode);
+ showToast('Schedule reset ✓');
+}
+function toggleSchedRow(mode, idx){
+ const key = todayStr() + ':' + mode + ':' + idx;
+ state.schedDone[key] = !state.schedDone[key];
+ saveState();
+ setScheduleMode(mode);
+ showToast(state.schedDone[key] ? 'Checked — added to today\'s progress ✓' : 'Unchecked');
+}
+
+/* ============ 8-WEEK PLAN ============ */
+function renderWeeks(){
+ const grid = document.getElementById('weekGrid');
+ const today = todayStr();
+ grid.innerHTML = state.weeks.map(w => {
+  const isCurrent = today >= w.startDate && today <= w.endDate;
+  return `<div class="card week-card p-5 ${w.completed ? 'active' : ''}" onclick="openWeek('${w.id}')">
+   <div class="flex items-center justify-between mb-3">
+    <div class="font-display text-3xl ${w.completed ? 'accent-text' : ''}">${String(w.num).padStart(2,'0')}</div>
+    ${w.completed ? '<span class="pill badge-strong">DONE</span>' : isCurrent ? '<span class="pill badge-mid">NOW</span>' : ''}
+   </div>
+   <div class="font-bold text-sm leading-tight">${w.focus}</div>
+   <div class="text-xs text-gray-500 mt-2 font-mono">${w.startDate} → ${w.endDate}</div>
+   <div class="text-xs text-gray-400 mt-2">${w.subjects}</div>
+   <div class="flex gap-3 mt-3 text-[11px] text-gray-500 font-mono"><span>${w.mcq} MCQ</span><span>${w.mocks} mocks</span></div>
+  </div>`;
+ }).join('');
+}
+function openWeek(id){
+ const w = state.weeks.find(x=>x.id===id);
+ if (!w) return;
+ activeWeekForDetail = w;
+ document.getElementById('weekDetail').style.display = 'block';
+ document.getElementById('weekDetailTitle').textContent = 'Week ' + w.num + ' · ' + w.startDate + ' → ' + w.endDate;
+ document.getElementById('weekFocus').value = w.focus;
+ document.getElementById('weekSubjects').value = w.subjects;
+ document.getElementById('weekMcqTarget').value = w.mcq;
+ document.getElementById('weekMocks').value = w.mocks;
+ document.getElementById('weekNotes').value = w.notes;
+ document.getElementById('weekDetail').scrollIntoView({behavior:'smooth', block:'center'});
+}
+function saveWeekDetail(){
+ if (!activeWeekForDetail) return;
+ activeWeekForDetail.focus = document.getElementById('weekFocus').value;
+ activeWeekForDetail.subjects = document.getElementById('weekSubjects').value;
+ activeWeekForDetail.mcq = +document.getElementById('weekMcqTarget').value || 0;
+ activeWeekForDetail.mocks = +document.getElementById('weekMocks').value || 0;
+ activeWeekForDetail.notes = document.getElementById('weekNotes').value;
+ saveState();
+ renderWeeks();
+ showToast('Week plan saved ✓');
+}
+function markWeekComplete(){
+ if (!activeWeekForDetail) return;
+ activeWeekForDetail.completed = !activeWeekForDetail.completed;
+ saveState();
+ renderWeeks();
+ showToast(activeWeekForDetail.completed ? 'Week complete 🙌' : 'Marked incomplete');
+}
+
+/* ============ SUBJECTS ============ */
+function renderSubjects(){
+ const list = document.getElementById('subjectList');
+ list.innerHTML = state.subjects.map(s => {
+  const pct = s.topicsTotal ? Math.round((s.topicsDone/s.topicsTotal)*100) : 0;
+  const mcqDone = state.daily.filter(d=>d.subject===s.name).reduce((a,d)=>a+(+d.mcq||0), 0);
+  const badge = s.priority === 'high' ? 'badge-weak' : s.priority === 'medium' ? 'badge-mid' : 'badge-strong';
+  const bar = s.priority === 'high' ? 'coral' : s.priority === 'medium' ? '' : 'violet';
+  return `<div class="card p-5">
+   <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+    <div class="md:col-span-3"><div class="font-display text-xl">${s.name}</div><span class="pill ${badge} mt-1">${s.priority} priority</span></div>
+    <div class="md:col-span-2">
+     <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Topics Done</div>
+     <input type="number" value="${s.topicsDone}" min="0" max="${s.topicsTotal}" onchange="updateSubjectField('${s.id}','topicsDone',this.value)" class="w-full mt-1">
+     <div class="text-[10px] text-gray-600 mt-1 font-mono">of ${s.topicsTotal}</div>
+    </div>
+    <div class="md:col-span-2">
+     <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Total Topics</div>
+     <input type="number" value="${s.topicsTotal}" min="1" onchange="updateSubjectField('${s.id}','topicsTotal',this.value)" class="w-full mt-1">
+    </div>
+    <div class="md:col-span-2">
+     <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">MCQ Target</div>
+     <input type="number" value="${s.targetMcq}" min="0" onchange="updateSubjectField('${s.id}','targetMcq',this.value)" class="w-full mt-1">
+     <div class="text-[10px] text-gray-600 mt-1 font-mono">done: ${mcqDone}</div>
+    </div>
+    <div class="md:col-span-3">
+     <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Progress · ${pct}%</div>
+     <div class="progress-track mt-2"><div class="progress-fill ${bar}" style="width:${pct}%"></div></div>
+     <button class="btn btn-ghost mt-2 text-xs" onclick="openTopics('${s.id}')">✎ Edit weak topics &amp; notes</button>
+    </div>
+   </div>
+   <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+    <div>
+     <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Weak Topics (saved)</div>
+     <textarea rows="2" onchange="updateSubjectField('${s.id}','weakTopics',this.value)" class="w-full mt-1 text-sm">${s.weakTopics || ''}</textarea>
+    </div>
+    <div class="flex items-end justify-between">
+     <div class="flex-1 mr-3">
+      <div class="text-[10px] uppercase tracking-widest text-gray-500 font-mono">Priority</div>
+      <select onchange="updateSubjectField('${s.id}','priority',this.value)" class="w-full mt-1">
+       <option value="high" ${s.priority==='high'?'selected':''}>High</option>
+       <option value="medium" ${s.priority==='medium'?'selected':''}>Medium</option>
+       <option value="low" ${s.priority==='low'?'selected':''}>Low</option>
+      </select>
+     </div>
+     <button class="btn btn-ghost coral-text" onclick="deleteSubject('${s.id}')">Delete</button>
+    </div>
+   </div>
+  </div>`;
+ }).join('');
+}
+function updateSubjectField(id, field, val){
+ const s = state.subjects.find(x=>x.id===id);
+ if (!s) return;
+ if (['topicsDone','topicsTotal','targetMcq'].includes(field)) s[field] = Math.max(0, +val || 0);
+ else s[field] = val;
+ if (s.topicsDone > s.topicsTotal) s.topicsDone = s.topicsTotal;
+ saveState();
+ renderSubjects();
+ showToast('Subject saved ✓');
+}
+function addSubject(){
+ const name = document.getElementById('newSubject').value.trim();
+ if (!name) { showToast('Enter subject name'); return; }
+ state.subjects.push({ id:'s' + Date.now(), name, priority:document.getElementById('newSubjectPriority').value, targetMcq:+document.getElementById('newSubjectTarget').value || 500, topicsDone:0, topicsTotal:20, weakTopics:'', lastRevised:'' });
+ saveState();
+ document.getElementById('newSubject').value = '';
+ document.getElementById('newSubjectTarget').value = '';
+ renderSubjects();
+ populateSubjectSelects();
+ showToast('Subject added & saved ✓');
+}
+function deleteSubject(id){
+ if (!confirm('Delete this subject?')) return;
+ state.subjects = state.subjects.filter(s=>s.id!==id);
+ saveState();
+ renderSubjects();
+ populateSubjectSelects();
+ showToast('Subject deleted');
+}
+function openTopics(id){
+ const s = state.subjects.find(x=>x.id===id);
+ document.getElementById('topicModalTitle').textContent = s.name + ' · Topics';
+ document.getElementById('topicModalBody').innerHTML = `
+  <div class="space-y-3">
+   <div><div class="text-xs uppercase tracking-widest text-gray-500 font-mono mb-2">Subject Name</div><input type="text" value="${s.name.replace(/"/g,'&quot;')}" id="topicName" class="w-full"></div>
+   <div><div class="text-xs uppercase tracking-widest text-gray-500 font-mono mb-2">Weak Topics (comma-separated)</div><textarea id="topicWeak" rows="4" class="w-full">${(s.weakTopics || '').replace(/</g,'&lt;')}</textarea></div>
+   <div><div class="text-xs uppercase tracking-widest text-gray-500 font-mono mb-2">Revision Notes</div><textarea id="topicNotes" rows="4" placeholder="What to revise, key points..." class="w-full">${(s.lastRevised || '').replace(/</g,'&lt;')}</textarea></div>
+   <button class="btn btn-primary" onclick="saveTopics('${id}')">💾 Save</button>
+  </div>`;
+ document.getElementById('topicModal').classList.add('show');
+}
+function closeTopicModal(){ document.getElementById('topicModal').classList.remove('show'); }
+function saveTopics(id){
+ const s = state.subjects.find(x=>x.id===id);
+ s.name = document.getElementById('topicName').value || s.name;
+ s.weakTopics = document.getElementById('topicWeak').value;
+ s.lastRevised = document.getElementById('topicNotes').value;
+ saveState();
+ closeTopicModal();
+ renderSubjects();
+ populateSubjectSelects();
+ showToast('Saved ✓');
+}
+
+/* ============ MCQ ============ */
+function renderMcq(){
+ const targetInput = document.getElementById('dailyMcqTarget');
+ targetInput.value = state.mcqTargetDaily;
+ const totalMcq = state.daily.reduce((a,d)=>a+(+d.mcq||0), 0);
+ const totalCorrect = state.daily.reduce((a,d)=>a+(+d.correct||0), 0);
+ const acc = totalMcq ? Math.round((totalCorrect/totalMcq)*100) : 0;
+ document.getElementById('mcqsTotalDone').textContent = totalMcq.toLocaleString();
+ const goalPct = Math.min(100, Math.round((totalMcq/10000)*100));
+ document.getElementById('mcqsGoalSub').textContent = 'Goal: 10,000 · ' + goalPct + '% there';
+ document.getElementById('mcqsGoalBar').style.width = goalPct + '%';
+ document.getElementById('mcqsAccuracy').textContent = acc + '%';
+ document.getElementById('mcqsAccSub').textContent = totalCorrect + ' correct / ' + totalMcq + ' attempted';
+
+ if (charts.accuracy) charts.accuracy.destroy();
+ const sorted = [...state.daily].filter(d=>+d.mcq > 0).sort((a,b)=>a.date.localeCompare(b.date));
+ charts.accuracy = new Chart(document.getElementById('accuracyChart'), {
+  type:'line',
+  data:{labels:sorted.map(d=>d.date.slice(5)), datasets:[
+   {label:'Accuracy %', data:sorted.map(d=>Math.round((d.correct/d.mcq)*100)), borderColor:'#d4ff3a', backgroundColor:'rgba(212,255,58,.15)', tension:.3, fill:true, pointRadius:4},
+   {label:'Target 80%', data:sorted.map(()=>80), borderColor:'#666', borderDash:[6,6], pointRadius:0, borderWidth:1}
+  ]},
+  options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{labels:{color:'#ccc'}}}, scales:{x:{ticks:{color:'#888'}, grid:{display:false}}, y:{min:0, max:100, ticks:{color:'#888', callback:v=>v+'%'}, grid:{color:'#222'}}}}
+ });
+
+ document.getElementById('mcqTableBody').innerHTML = sorted.slice().reverse().map(d => {
+  const a = Math.round((d.correct/d.mcq)*100);
+  const badge = a >= 80 ? 'badge-strong' : a >= 60 ? 'badge-mid' : 'badge-weak';
+  return `<tr><td class="font-mono text-xs">${d.date}</td><td>${d.subject}</td><td>${d.mcq}</td><td class="accent-text">${d.correct}</td><td class="coral-text">${d.incorrect}</td><td><span class="pill ${badge}">${a}%</span></td></tr>`;
+ }).join('') || '<tr><td colspan="6" class="text-center text-gray-500 py-6">No MCQ sessions yet — log them in Daily Tracker.</td></tr>';
+}
+function saveMcqTarget(){
+ state.mcqTargetDaily = +document.getElementById('dailyMcqTarget').value || 0;
+ saveState();
+ showToast('Daily MCQ target saved ✓');
+ scheduleSync('mcqTarget');
+}
+
+/* ============ MOCKS ============ */
+function renderMocks(){
+ document.getElementById('mockDate').value = todayStr();
+ const scores = state.mocks.map(m=>+m.score);
+ document.getElementById('mockCount').textContent = scores.length;
+ document.getElementById('mockAverage').textContent = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : 0;
+ document.getElementById('mockBest').textContent = scores.length ? Math.max(...scores) : 0;
+ document.getElementById('mock270').textContent = scores.filter(s=>s >= state.goalScore).length;
+
+ if (charts.mockDetail) charts.mockDetail.destroy();
+ charts.mockDetail = new Chart(document.getElementById('mockDetailChart'), {
+  type:'bar',
+  data:{labels:state.mocks.map((m,i)=>'#'+(i+1)), datasets:[
+   {label:'Score', data:scores, backgroundColor:scores.map(s=>s >= state.goalScore ? '#d4ff3a' : s >= 220 ? '#ffb020' : '#ff4d2e'), borderRadius:6},
+   {type:'line', label:'Goal ' + state.goalScore, data:state.mocks.map(()=>state.goalScore), borderColor:'#d4ff3a', borderDash:[6,6], pointRadius:0, borderWidth:2}
+  ]},
+  options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{labels:{color:'#ccc'}}}, scales:{x:{ticks:{color:'#888'}, grid:{display:false}}, y:{min:0, max:300, ticks:{color:'#888'}, grid:{color:'#222'}}}}
+ });
+
+ document.getElementById('mockTableBody').innerHTML = state.mocks.slice().reverse().map((m,i)=>{
+  const idx = state.mocks.length - 1 - i;
+  const status = m.score >= state.goalScore ? '<span class="pill badge-strong">' + state.goalScore + '+ ✓</span>' : m.score >= 220 ? '<span class="pill badge-mid">On track</span>' : '<span class="pill badge-weak">Below target</span>';
+  const mood = {good:'💪 Confident', ok:'🙂 Okay', weak:'⚠ Struggled'}[m.mood] || '';
+  return `<tr><td class="font-mono text-xs">${m.date}</td><td>${m.name}</td><td class="font-display text-lg ${m.score >= state.goalScore ? 'accent-text' : 'coral-text'}">${m.score}</td><td>${status}</td><td class="text-xs text-gray-400">${mood}</td><td><button class="text-gray-500 hover:text-red-400" onclick="deleteMock(${idx})">✕</button></td></tr>`;
+ }).join('') || '<tr><td colspan="6" class="text-center text-gray-500 py-6">No mocks yet. Add your first above.</td></tr>';
+}
+function addMock(){
+ const m = {
+  date: document.getElementById('mockDate').value,
+  name: document.getElementById('mockName').value || 'Mock ' + (state.mocks.length + 1),
+  score: Math.min(300, +document.getElementById('mockScore').value || 0),
+  mood: document.getElementById('mockMood').value
+ };
+ if (!m.date || !m.score) { showToast('Add date + score'); return; }
+ state.mocks.push(m);
+ saveState();
+ document.getElementById('mockName').value = '';
+ document.getElementById('mockScore').value = '';
+ renderMocks();
+ showToast(m.score >= state.goalScore ? state.goalScore + '+ 🙌 Keep going!' : 'Mock logged & saved ✓');
+ scheduleSync('mock');
+}
+function deleteMock(idx){ state.mocks.splice(idx,1); saveState(); renderMocks(); }
+
+/* ============ SPACED REVISION ============ */
+function renderRevisions(){
+ populateSubjectSelect('revSubject');
+ document.getElementById('revLearnDate').value = todayStr();
+ const today = todayStr();
+ const due = {1:0, 3:0, 7:0, 14:0, 30:0};
+ state.revisions.forEach(r => { [1,3,7,14,30].forEach(k => { if (!r['d'+k+'_done'] && r['d'+k+'_date'] && r['d'+k+'_date'] <= today) due[k]++; }); });
+ [1,3,7,14,30].forEach(k => document.getElementById('revDue'+k).textContent = due[k]);
+
+ document.getElementById('revisionTableBody').innerHTML = state.revisions.slice().reverse().map((r,i)=>{
+  const idx = state.revisions.length - 1 - i;
+  const cells = [1,3,7,14,30].map(k => {
+   const key = 'd' + k;
+   const isDue = !r[key+'_done'] && r[key+'_date'] && r[key+'_date'] <= today;
+   return `<td><button class="checkbox ${r[key+'_done'] ? 'checked' : ''}" style="${isDue && !r[key+'_done'] ? 'border-color:var(--accent-2);box-shadow:0 0 0 2px rgba(255,77,46,.3)' : ''}" onclick="toggleRev(${idx},'${key}')" title="${r[key+'_date']}"></button><div class="text-[9px] text-gray-600 font-mono mt-1">${(r[key+'_date'] || '').slice(5)}</div></td>`;
+  }).join('');
+  return `<tr><td class="font-mono text-xs">${r.learnDate}</td><td class="font-bold">${r.subject}</td><td>${r.topic}</td>${cells}<td><button class="text-gray-500 hover:text-red-400" onclick="deleteRevision(${idx})">✕</button></td></tr>`;
+ }).join('') || '<tr><td colspan="9" class="text-center text-gray-500 py-6">No topics scheduled. Log a topic above to auto-schedule 5 revisions.</td></tr>';
+}
+function addRevision(){
+ const learnDate = document.getElementById('revLearnDate').value;
+ const subject = document.getElementById('revSubject').value;
+ const topic = document.getElementById('revTopic').value.trim();
+ if (!learnDate || !subject || !topic) { showToast('Fill all fields'); return; }
+ const r = {id:'r' + Date.now(), learnDate, subject, topic};
+ [1,3,7,14,30].forEach(k => { r['d'+k+'_date'] = addDays(learnDate, k); r['d'+k+'_done'] = false; });
+ state.revisions.push(r);
+ saveState();
+ document.getElementById('revTopic').value = '';
+ renderRevisions();
+ showToast('5 revisions scheduled & saved ✓');
+}
+function toggleRev(idx, key){ state.revisions[idx][key+'_done'] = !state.revisions[idx][key+'_done']; saveState(); renderRevisions(); showToast('Revision saved ✓'); }
+function deleteRevision(idx){ state.revisions.splice(idx,1); saveState(); renderRevisions(); }
+
+/* ============ WEEKLY REVIEW ============ */
+function getWeekString(d){
+ const date = new Date(d);
+ date.setHours(0,0,0,0);
+ date.setDate(date.getDate() + 3 - (date.getDay() + 6) % 7);
+ const week1 = new Date(date);
+ week1.setMonth(0, 4);
+ week1.setHours(0,0,0,0);
+ return date.getFullYear() + '-W' + (1 + Math.round((date - week1) / 604800000));
+}
+function renderReview(){
+ document.getElementById('reviewWeek').value = getWeekString(new Date());
+ const labels = state.reviews.map((r,i)=>r.week || ('W'+(i+1)));
+ if (charts.review) charts.review.destroy();
+ charts.review = new Chart(document.getElementById('reviewChart'), {
+  type:'bar',
+  data:{labels, datasets:[{label:'MCQs', data:state.reviews.map(r=>+r.mcqs), backgroundColor:'#d4ff3a', borderRadius:6}]},
+  options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{ticks:{color:'#888'}, grid:{display:false}}, y:{ticks:{color:'#888'}, grid:{color:'#222'}}}}
+ });
+ if (charts.hours) charts.hours.destroy();
+ charts.hours = new Chart(document.getElementById('hoursChart'), {
+  type:'bar',
+  data:{labels, datasets:[
+   {label:'Hours', data:state.reviews.map(r=>+r.hours), backgroundColor:'#7c5cff', borderRadius:6},
+   {type:'line', label:'72h target', data:state.reviews.map(()=>72), borderColor:'#d4ff3a', borderDash:[6,6], pointRadius:0}
+  ]},
+  options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{labels:{color:'#ccc'}}}, scales:{x:{ticks:{color:'#888'}, grid:{display:false}}, y:{ticks:{color:'#888'}, grid:{color:'#222'}}}}
+ });
+ document.getElementById('reviewList').innerHTML = state.reviews.slice().reverse().map((r,i)=>`
+  <div class="p-4 rounded-xl bg-[#0f0f0f] border border-[#222]">
+   <div class="flex items-center justify-between flex-wrap gap-2">
+    <div class="font-display text-lg">Week ${r.week}</div>
+    <div class="flex gap-2 text-xs">
+     <span class="pill badge-strong">${r.mcqs} MCQ</span>
+     <span class="pill badge-mid">${r.hours}h</span>
+     <span class="pill badge-weak">${r.mocks} mocks</span>
+     <button class="text-gray-500 hover:text-red-400" onclick="deleteReview(${state.reviews.length - 1 - i})">✕</button>
+    </div>
+   </div>
+   ${r.wins ? `<div class="text-xs text-gray-300 mt-2"><b class="accent-text">Wins:</b> ${r.wins}</div>` : ''}
+   ${r.improve ? `<div class="text-xs text-gray-400 mt-1"><b class="coral-text">Improve:</b> ${r.improve}</div>` : ''}
+  </div>`).join('') || '<div class="text-center text-gray-500 py-6 text-sm">No reviews yet.</div>';
+}
+function addReview(){
+ const r = {
+  week: document.getElementById('reviewWeek').value,
+  mcqs: +document.getElementById('reviewMcqs').value || 0,
+  hours: +document.getElementById('reviewHours').value || 0,
+  mocks: +document.getElementById('reviewMocks').value || 0,
+  wins: document.getElementById('reviewWins').value,
+  improve: document.getElementById('reviewImprove').value
+ };
+ if (!r.week) { showToast('Select a week'); return; }
+ const existing = state.reviews.findIndex(x=>x.week === r.week);
+ if (existing >= 0) state.reviews[existing] = r;
+ else state.reviews.push(r);
+ saveState();
+ ['reviewMcqs','reviewHours','reviewMocks','reviewWins','reviewImprove'].forEach(id => document.getElementById(id).value = '');
+ renderReview();
+ showToast('Review saved ✓');
+ scheduleSync('review');
+}
+function deleteReview(idx){ state.reviews.splice(idx,1); saveState(); renderReview(); }
+
+/* ============ FINAL 15 DAYS ============ */
+function build15DayPlan(exam){
+ const items = [
+ {focus:'Rapid Revision: Short subjects (ENT, Ophthal, Forensic, Micro)', subjects:'ENT, Ophthalmology, Forensic, Microbiology', mcq:250},
+ {focus:'Anatomy + Physiology rapid recall', subjects:'Anatomy, Physiology', mcq:300},
+ {focus:'Biochemistry + Pathology image review', subjects:'Biochemistry, Pathology', mcq:300},
+ {focus:'Pharmacology full revision', subjects:'Pharmacology', mcq:300},
+ {focus:'Internal Medicine marathon', subjects:'Medicine', mcq:350},
+ {focus:'Surgery + OBG', subjects:'Surgery, OBG', mcq:350},
+ {focus:'Community Medicine + Biostatistics', subjects:'Community Medicine', mcq:250},
+ {focus:'Full Mock Test + review', subjects:'Full mock + error review', mcq:300},
+ {focus:'Weak topic mastery + image-based Qs', subjects:'Personal weak areas', mcq:300},
+ {focus:'Paediatrics + Dermatology + Psychiatry', subjects:'Paeds, Dermatology, Psychiatry', mcq:300},
+ {focus:'Mixed MCQ marathon + spaced revisions', subjects:'All (mixed)', mcq:400},
+ {focus:'Full Mock Test + final error log', subjects:'Full mock + final review', mcq:300},
+ {focus:'Formulae, markers, key values rapid recall', subjects:'Lab values, markers, diagrams', mcq:200},
+ {focus:'Light revision + prayer + early sleep', subjects:'Own notes only — no new content', mcq:100},
+ {focus:'REST. Trust God. Walk in peace.', subjects:'No study. Prayer. Rest. Calm.', mcq:0}];
+ const start = addDays(exam, -15);
+ return items.map((it, i) => ({ date:addDays(start, i), ...it, completed:!!state['sprint_d' + i] }));
+}
+function renderCountdown(){
+ const exam = state.examDate || '2027-02-15';
+ const sprintStart = addDays(exam, -15);
+ const today = todayStr();
+ const daysToSprint = Math.ceil((new Date(sprintStart) - new Date(today)) / (1000*60*60*24));
+ document.getElementById('sprintCountdown').textContent = daysToSprint > 0 ? daysToSprint : (Math.abs(daysToSprint) <= 15 ? 'ended' : Math.abs(daysToSprint));
+ const plan = build15DayPlan(exam);
+ const done = plan.filter(d=>d.completed).length;
+ document.getElementById('sprintDone').textContent = done + '/15';
+ document.getElementById('sprintBar').style.width = (done/15*100) + '%';
+ document.getElementById('countdownPlan').innerHTML = plan.map((d,i)=>{
+  const isToday = d.date === today;
+  const isExamEve = i === 14;
+  return `<div class="card p-5 ${d.completed ? 'active' : ''}" style="${d.completed ? 'border-color:var(--accent)' : ''}${isToday ? 'box-shadow:0 0 0 2px var(--accent-2)' : ''}">
+   <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+    <div class="md:col-span-2">
+     <div class="font-display text-2xl ${isExamEve ? 'coral-text' : 'accent-text'}">D${i+1}</div>
+     <div class="text-xs text-gray-500 font-mono">${d.date}</div>
+     ${isExamEve ? '<span class="pill badge-weak mt-1">REST DAY</span>' : isToday ? '<span class="pill badge-mid mt-1">TODAY</span>' : ''}
+    </div>
+    <div class="md:col-span-7">
+     <div class="font-bold text-sm">${d.focus}</div>
+     <div class="text-xs text-gray-500 mt-1">${d.subjects}</div>
+    </div>
+    <div class="md:col-span-3 flex items-center justify-end gap-2">
+     <span class="text-xs text-gray-500 font-mono">${d.mcq} MCQ</span>
+     <button class="checkbox ${d.completed ? 'checked' : ''}" onclick="toggleSprintDay(${i})"></button>
+    </div>
+   </div>
+  </div>`;
+ }).join('');
+}
+function toggleSprintDay(i){
+ const key = 'sprint_d' + i;
+ state[key] = !state[key];
+ saveState();
+ renderCountdown();
+ showToast(state[key] ? 'Day complete 🙌 — saved' : 'Marked incomplete');
+}
+
+/* ============ FAITH ============ */
+function renderFaith(){
+ document.getElementById('prayerList').innerHTML = state.prayers.slice().reverse().map((p,i)=>{
+  const idx = state.prayers.length - 1 - i;
+  return `<div class="p-4 rounded-xl bg-[#0f0f0f] border border-[#222]" style="border-left:2px solid var(--accent)">
+   <div class="text-[10px] text-gray-500 font-mono">${p.date}</div>
+   <div class="text-sm text-gray-200 mt-1 whitespace-pre-wrap">${p.text.replace(/</g,'&lt;')}</div>
+   <button class="text-xs text-gray-500 hover:text-red-400 mt-2" onclick="deletePrayer(${idx})">delete</button>
+  </div>`;
+ }).join('') || '<div class="text-center text-gray-500 py-6 text-sm">No journal entries yet.</div>';
+}
+let verseIdx = new Date().getDate() % verses.length;
+let affirmIdx = new Date().getDate() % affirmations.length;
+function rotateVerse(){ verseIdx = (verseIdx + 1) % verses.length; document.getElementById('dailyVerse').textContent = '"' + verses[verseIdx].v + '"'; document.getElementById('dailyVerseRef').textContent = '— ' + verses[verseIdx].r; }
+function rotateAffirm(){ affirmIdx = (affirmIdx + 1) % affirmations.length; document.getElementById('affirmText').textContent = '"' + affirmations[affirmIdx] + '"'; }
+function savePrayer(){
+ const text = document.getElementById('prayerEntry').value.trim();
+ if (!text) { showToast('Write something first'); return; }
+ state.prayers.push({date: todayStr(), text});
+ saveState();
+ document.getElementById('prayerEntry').value = '';
+ renderFaith();
+ showToast('Prayer saved ✝');
+}
+function deletePrayer(idx){ state.prayers.splice(idx,1); saveState(); renderFaith(); }
+
+/* ============ UTILS ============ */
+function populateSubjectSelect(id){
+ const sel = document.getElementById(id);
+ if (!sel) return;
+ const cur = sel.value;
+ sel.innerHTML = state.subjects.map(s=>`<option value="${s.name.replace(/"/g,'&quot;')}">${s.name}</option>`).join('');
+ if (cur) sel.value = cur;
+}
+function populateSubjectSelects(){ populateSubjectSelect('dailySubject'); populateSubjectSelect('revSubject'); }
+
+function exportCSV(){
+ let csv = '';
+ csv += '=== DAILY TRACKER ===\n';
+ csv += 'Date,Subject,Topic,Hours,MCQs,Correct,Incorrect,Notes\n';
+ state.daily.forEach(d => { csv += `${d.date},${d.subject||''},"${(d.topic||'').replace(/"/g,'""')}",${d.hours||0},${d.mcq||0},${d.correct||0},${d.incorrect||0},"${(d.notes||'').replace(/"/g,'""')}"\n`; });
+ csv += '\n=== SUBJECTS ===\n';
+ csv += 'Name,Priority,TopicsDone,TopicsTotal,TargetMcq,WeakTopics\n';
+ state.subjects.forEach(s => { csv += `"${s.name}",${s.priority},${s.topicsDone},${s.topicsTotal},${s.targetMcq},"${(s.weakTopics||'').replace(/"/g,'""')}"\n`; });
+ csv += '\n=== MOCK TESTS ===\n';
+ csv += 'Date,Name,Score,Mood\n';
+ state.mocks.forEach(m => { csv += `${m.date},"${(m.name||'').replace(/"/g,'""')}",${m.score},${m.mood}\n`; });
+ csv += '\n=== SPACED REVISIONS ===\n';
+ csv += 'LearnDate,Subject,Topic,D1,D1Done,D3,D3Done,D7,D7Done,D14,D14Done,D30,D30Done\n';
+ state.revisions.forEach(r => { csv += `${r.learnDate},${r.subject},"${(r.topic||'').replace(/"/g,'""')}",${r.d1_date},${r.d1_done},${r.d3_date},${r.d3_done},${r.d7_date},${r.d7_done},${r.d14_date},${r.d14_done},${r.d30_date},${r.d30_done}\n`; });
+ csv += '\n=== WEEKLY REVIEWS ===\n';
+ csv += 'Week,MCQs,Hours,Mocks,Wins,Improve\n';
+ state.reviews.forEach(r => { csv += `${r.week},${r.mcqs},${r.hours},${r.mocks},"${(r.wins||'').replace(/"/g,'""')}","${(r.improve||'').replace(/"/g,'""')}"\n`; });
+ const blob = new Blob([csv], {type:'text/csv'});
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement('a');
+ a.href = url;
+ a.download = `FMGE2027_Tracker_${todayStr()}.csv`;
+ a.click();
+ URL.revokeObjectURL(url);
+ showToast('CSV exported ✓');
+}
+function resetData(){
+ if (!confirm('Reset ALL tracker data? This cannot be undone.')) return;
+ localStorage.removeItem(STORAGE_KEY);
+ location.reload();
+}
+
+/* ============ INIT ============ */
+function init(){
+ initAuth();
+ populateSubjectSelects();
+ updateSyncDot();
+ document.getElementById('dailyVerse').textContent = '"' + verses[verseIdx].v + '"';
+ document.getElementById('dailyVerseRef').textContent = '— ' + verses[verseIdx].r;
+ document.getElementById('affirmText').textContent = '"' + affirmations[affirmIdx] + '"';
+ renderDashboard();
+ dailyAutoSync();
+ setInterval(() => {
+  const active = document.querySelector('.nav-item.active');
+  if (active && active.dataset.tab === 'dashboard') renderDashboard();
+ }, 60000);
+ setInterval(dailyAutoSync, 10 * 60 * 1000);
+}
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
